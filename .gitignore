@@ -36,6 +36,16 @@ yarn-error.log*
 # vercel
 .vercel
 
+# local MCP config (contains secrets)
+.mcp.json
+
+# local agent/tooling config and notes (not part of the app)
+/.agents/
+/.claude/
+/reports/
+/research_notes/
+skills-lock.json
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
