@@ -3,6 +3,7 @@
 import { motion, useInView } from "framer-motion";
 import { ArrowUpRight, Check, MousePointerClick } from "lucide-react";
 import { useRef } from "react";
+import { Spotlight } from "@/components/originkit/Spotlight";
 import { GoogleCalendarIcon, WhatsAppIcon } from "@/components/site/icons";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -28,21 +29,22 @@ function CardFrame({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 28 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
+      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
       transition={{ duration: 0.7, ease: EASE }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e16] transition-colors duration-300 hover:border-[#3d3dff]/40"
     >
-      <div className="relative flex h-56 items-center justify-center overflow-hidden bg-[radial-gradient(120%_120%_at_20%_0%,rgba(61,61,255,0.18),transparent_60%),linear-gradient(160deg,#13141f,#0a0b12)] p-6">
-        {children}
-      </div>
-      <div className="flex flex-col gap-2 p-7">
-        <span className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.2em] text-[#8b8dff]/70">
-          {index}
-        </span>
-        <h3 className="text-lg font-semibold text-white">{title}</h3>
-        <p className="text-sm leading-relaxed text-white/50">{description}</p>
-      </div>
+      <Spotlight className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e16] transition-colors duration-300 hover:border-[#3d3dff]/40">
+        <div className="relative flex h-56 items-center justify-center overflow-hidden bg-[radial-gradient(120%_120%_at_20%_0%,rgba(61,61,255,0.18),transparent_60%),linear-gradient(160deg,#13141f,#0a0b12)] p-6">
+          {children}
+        </div>
+        <div className="flex flex-col gap-2 p-7">
+          <span className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.2em] text-[#8b8dff]/70">
+            {index}
+          </span>
+          <h3 className="text-lg font-semibold text-white">{title}</h3>
+          <p className="text-sm leading-relaxed text-white/50">{description}</p>
+        </div>
+      </Spotlight>
     </motion.div>
   );
 }

@@ -1,15 +1,24 @@
+import Link from "next/link";
 import { GradientText } from "@/components/originkit/GradientText";
 import { MagneticHoverButton } from "@/components/originkit/MagneticHoverButton";
-import Link from "next/link";
+import { AboutUs } from "@/components/site/AboutUs";
+import { Blog } from "@/components/site/Blog";
+import { CaseStudies } from "@/components/site/CaseStudies";
 import { ContactForm } from "@/components/site/ContactForm";
 import { CoreFeatures } from "@/components/site/CoreFeatures";
 import { Faq } from "@/components/site/Faq";
 import { FlowSection } from "@/components/site/FlowSection";
+import { Footer } from "@/components/site/Footer";
 import { HeroTunnel } from "@/components/site/HeroTunnel";
 import { ImpactScenarios } from "@/components/site/ImpactScenarios";
 import { LightBeams } from "@/components/site/LightBeams";
+import { LogoStrip } from "@/components/site/LogoStrip";
 import { Nav } from "@/components/site/Nav";
+import { Pricing } from "@/components/site/Pricing";
+import { Projects } from "@/components/site/Projects";
+import { QuoteSplit } from "@/components/site/QuoteSplit";
 import { ShowcaseCards } from "@/components/site/ShowcaseCards";
+import { StatsOverview } from "@/components/site/StatsOverview";
 import { WHATSAPP_LINK } from "@/components/site/whatsapp";
 
 export default function Home() {
@@ -19,6 +28,13 @@ export default function Home() {
 
       {/* 1. Hero */}
       <HeroTunnel />
+
+      {/* 1b. Logos de confianza */}
+      <section className="bg-[#07070d] px-6 sm:px-12">
+        <div className="mx-auto max-w-[1300px]">
+          <LogoStrip />
+        </div>
+      </section>
 
       {/* 2. Showcase: los 3 pilares de Argo-tex */}
       <section id="plataforma" className="border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
@@ -38,6 +54,20 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 2b. Sobre nosotros */}
+      <section id="nosotros" className="border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
+        <div className="mx-auto max-w-[1300px]">
+          <AboutUs />
+        </div>
+      </section>
+
+      {/* 2c. Proyectos */}
+      <section id="proyectos" className="border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
+        <div className="mx-auto max-w-[1300px]">
+          <Projects />
+        </div>
+      </section>
+
       {/* 3. Core features (fondo blanco) */}
       <section className="bg-[#ffffff] px-6 py-20 sm:px-12 sm:py-28">
         <div className="mx-auto max-w-[1300px]">
@@ -53,6 +83,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 3b. Por qué elegirnos */}
+      <section className="border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
+        <div className="mx-auto max-w-[1300px]">
+          <QuoteSplit />
+        </div>
+      </section>
+
       {/* 4. Flujo en vivo (dividida, fondo oscuro) */}
       <section id="soluciones" className="relative isolate overflow-hidden border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
         <div className="pointer-events-none absolute inset-0 opacity-50">
@@ -60,6 +97,13 @@ export default function Home() {
         </div>
         <div className="relative mx-auto max-w-[1300px]">
           <FlowSection />
+        </div>
+      </section>
+
+      {/* 4b. Testimonios / casos de estudio */}
+      <section className="border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
+        <div className="mx-auto max-w-[1300px]">
+          <CaseStudies />
         </div>
       </section>
 
@@ -75,6 +119,27 @@ export default function Home() {
             </h2>
           </div>
           <ImpactScenarios />
+        </div>
+      </section>
+
+      {/* 5b. Resumen de desempeño */}
+      <section className="border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
+        <div className="mx-auto max-w-[1300px]">
+          <StatsOverview />
+        </div>
+      </section>
+
+      {/* 5c. Plan mensual */}
+      <section className="border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
+        <div className="mx-auto max-w-[1300px]">
+          <Pricing />
+        </div>
+      </section>
+
+      {/* 5d. Recursos / Blog */}
+      <section className="border-t border-white/10 bg-[#07070d] px-6 py-20 sm:px-12 sm:py-28">
+        <div className="mx-auto max-w-[1300px]">
+          <Blog />
         </div>
       </section>
 
@@ -126,14 +191,12 @@ export default function Home() {
             </p>
           </div>
         </div>
-
-        <div className="relative mx-auto mt-24 flex max-w-[1300px] flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-white/35">
-          <span>Argo-tex &middot; Iconos de producto propiedad de sus respectivas marcas.</span>
-          <Link href="/privacidad" className="underline underline-offset-2 hover:text-white">
-            Política de privacidad
-          </Link>
-        </div>
       </section>
+
+      {/* 8. Footer */}
+      <footer className="relative isolate overflow-hidden border-t border-white/10 bg-[#07070d] px-6 py-16 sm:px-12">
+        <Footer />
+      </footer>
     </div>
   );
 }

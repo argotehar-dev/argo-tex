@@ -4,6 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { BellRing, Clock3, MoonStar, ShieldCheck } from "lucide-react";
 import { useRef } from "react";
 import { RollingCounter } from "@/components/originkit/RollingCounter";
+import { Spotlight } from "@/components/originkit/Spotlight";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -24,14 +25,14 @@ function Card({
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 24 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+      animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
       transition={{ duration: 0.6, ease: EASE }}
-      className={`flex flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(140%_100%_at_8%_0%,rgba(61,61,255,0.1),transparent_60%),linear-gradient(170deg,#12131e,#0a0b12)] p-8 transition-colors duration-300 hover:border-[#3d3dff]/35 ${
-        wide ? "sm:col-span-2" : ""
-      }`}
+      className={wide ? "sm:col-span-2" : ""}
     >
-      {children}
+      <Spotlight className="flex h-full flex-col justify-between gap-6 overflow-hidden rounded-2xl border border-white/10 bg-[radial-gradient(140%_100%_at_8%_0%,rgba(61,61,255,0.1),transparent_60%),linear-gradient(170deg,#12131e,#0a0b12)] p-8 transition-colors duration-300 hover:border-[#3d3dff]/35">
+        {children}
+      </Spotlight>
     </motion.div>
   );
 }

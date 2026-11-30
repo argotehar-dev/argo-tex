@@ -51,8 +51,8 @@ export function CoreFeatures() {
       {FEATURES.map((f, i) => (
         <motion.div
           key={f.title}
-          initial={{ opacity: 0, y: 24 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ opacity: 0, y: 24, filter: "blur(8px)" }}
+          animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}}
           transition={{ duration: 0.6, delay: i * 0.1, ease: EASE }}
           className="flex flex-col gap-5 rounded-2xl border border-[#0a0a12]/8 bg-[#f7f7fb] p-8 shadow-[0_1px_0_rgba(10,10,18,0.04)]"
         >

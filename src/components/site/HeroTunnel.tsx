@@ -3,9 +3,12 @@
 import { motion } from "framer-motion";
 import { GradientText } from "@/components/originkit/GradientText";
 import { MagneticHoverButton } from "@/components/originkit/MagneticHoverButton";
+import { PhotoBlock } from "@/components/originkit/PhotoBlock";
 import { GridFloor } from "@/components/site/GridFloor";
 import { LightBeams } from "@/components/site/LightBeams";
 import { WHATSAPP_LINK } from "@/components/site/whatsapp";
+
+const TONES = ["cool", "warm", "mono", "cool"] as const;
 
 export function HeroTunnel() {
   return (
@@ -13,10 +16,29 @@ export function HeroTunnel() {
       <LightBeams />
       <GridFloor />
       <div className="relative mx-auto flex max-w-[1000px] flex-col items-center px-4 text-center">
-        <motion.span
+        <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
+          className="mb-5 flex items-center gap-3"
+        >
+          <div className="flex -space-x-2.5">
+            {TONES.map((tone, i) => (
+              <PhotoBlock
+                key={i}
+                tone={tone}
+                className="h-7 w-7 rounded-full border-2 border-[#07070d]"
+              />
+            ))}
+          </div>
+          <span className="font-[family-name:var(--font-mono)] text-[0.7rem] uppercase tracking-[0.15em] text-white/60">
+            Respaldado por negocios que ya automatizan
+          </span>
+        </motion.div>
+        <motion.span
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.05 }}
           className="mb-7 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 font-[family-name:var(--font-mono)] text-[0.7rem] uppercase tracking-[0.15em] text-white/70"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#6366ff] shadow-[0_0_8px_2px_rgba(99,102,255,0.7)]" />
