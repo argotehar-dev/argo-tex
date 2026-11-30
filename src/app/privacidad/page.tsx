@@ -9,16 +9,17 @@ export const metadata: Metadata = {
 
 export default function PrivacidadPage() {
   return (
-    <div className="flex flex-1 flex-col">
-      <header className="border-b border-[#0E0E0E]/10 px-6 py-5 sm:px-12">
+    <div className="flex flex-1 flex-col bg-[#07070d] text-[#F3F4FB]">
+      <header className="border-b border-white/10 px-6 py-5 sm:px-12">
         <div className="mx-auto flex max-w-[900px] items-center justify-between">
           <Link
             href="/"
-            className="font-[family-name:var(--font-display)] text-xl font-semibold uppercase tracking-tight text-[#0E0E0E]"
+            className="flex items-center gap-2 font-semibold text-xl text-white"
           >
+            <span className="h-2 w-2 rounded-full bg-[#3d3dff] shadow-[0_0_12px_2px_rgba(61,61,255,0.6)]" />
             Argo-tex
           </Link>
-          <Link href="/" className="text-sm font-medium text-[#53524C] hover:text-[#0E0E0E]">
+          <Link href="/" className="text-sm font-medium text-white/55 hover:text-white">
             &larr; Volver al inicio
           </Link>
         </div>
@@ -26,15 +27,15 @@ export default function PrivacidadPage() {
 
       <main className="px-6 py-16 sm:px-12 sm:py-20">
         <div className="mx-auto max-w-[900px]">
-          <p className="mb-4 font-[family-name:var(--font-display)] text-sm uppercase tracking-[0.3em] text-[#8A897F]">
+          <p className="mb-4 font-semibold text-sm text-[#3d3dff]/60">
             Legal
           </p>
-          <h1 className="font-[family-name:var(--font-display)] text-4xl uppercase leading-[0.95] tracking-tight text-[#0E0E0E] sm:text-5xl">
+          <h1 className="font-semibold text-4xl uppercase leading-[0.95] tracking-tight text-white sm:text-5xl">
             Política de privacidad y tratamiento
             <br />
             de datos personales
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-[#4A4A47]">
+          <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/55">
             Esta política describe cómo Argo-tex recolecta, usa y protege los datos
             personales de quienes nos contactan a través de este sitio web, en
             cumplimiento de la Ley 1581 de 2012, su Decreto reglamentario 1377 de
@@ -42,7 +43,7 @@ export default function PrivacidadPage() {
             personales.
           </p>
 
-          <div className="mt-14 flex flex-col gap-12 border-t border-[#0E0E0E]/10 pt-12">
+          <div className="mt-14 flex flex-col gap-12 border-t border-white/10 pt-12">
             <Section n="01" title="Responsable del tratamiento">
               <p>
                 Argo-tex es el responsable del tratamiento de los datos personales
@@ -50,7 +51,7 @@ export default function PrivacidadPage() {
                 solicitud o ejercicio de derechos relacionados con tus datos, puedes
                 escribirnos por WhatsApp desde el botón de contacto de esta página
                 o al correo{" "}
-                <span className="text-[#0E0E0E]">argotehar@gmail.com</span>.
+                <span className="text-[#3d3dff]">argotehar@gmail.com</span>.
               </p>
             </Section>
 
@@ -63,7 +64,7 @@ export default function PrivacidadPage() {
                 {["Nombre", "Nombre del negocio", "Número de WhatsApp", "Objetivo o motivo de contacto"].map(
                   (item) => (
                     <li key={item} className="flex items-start gap-3">
-                      <span className="mt-2 h-1 w-1 shrink-0 bg-[#0E0E0E]" />
+                      <span className="mt-2 h-1 w-1 shrink-0 bg-[#3d3dff]" />
                       <span>{item}</span>
                     </li>
                   ),
@@ -85,7 +86,7 @@ export default function PrivacidadPage() {
                   "Enviarte información comercial sobre nuestras soluciones, cuando lo autorices.",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="mt-2 h-1 w-1 shrink-0 bg-[#0E0E0E]" />
+                    <span className="mt-2 h-1 w-1 shrink-0 bg-[#3d3dff]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -118,7 +119,7 @@ export default function PrivacidadPage() {
                   "Presentar quejas ante la Superintendencia de Industria y Comercio (SIC) por infracciones a la normativa de protección de datos.",
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <span className="mt-2 h-1 w-1 shrink-0 bg-[#0E0E0E]" />
+                    <span className="mt-2 h-1 w-1 shrink-0 bg-[#3d3dff]" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -153,10 +154,10 @@ export default function PrivacidadPage() {
             </Section>
           </div>
 
-          <div className="mt-16 border-t border-[#0E0E0E]/10 pt-8">
+          <div className="mt-16 border-t border-white/10 pt-8">
             <Link
               href="/"
-              className="text-sm font-semibold uppercase tracking-wide text-[#0E0E0E] hover:opacity-70"
+              className="text-sm font-semibold uppercase tracking-wide text-[#3d3dff] hover:opacity-70"
             >
               &larr; Volver al inicio
             </Link>
@@ -179,14 +180,14 @@ function Section({
   return (
     <section>
       <div className="mb-4 flex items-baseline gap-4">
-        <span className="font-[family-name:var(--font-display)] text-sm tabular-nums text-[#8A897F]">
+        <span className="font-semibold text-sm tabular-nums text-[#3d3dff]/60">
           {n}
         </span>
-        <h2 className="font-[family-name:var(--font-display)] text-2xl uppercase tracking-tight text-[#0E0E0E]">
+        <h2 className="font-semibold text-2xl text-white">
           {title}
         </h2>
       </div>
-      <div className="max-w-2xl text-[0.95rem] leading-relaxed text-[#4A4A47]">{children}</div>
+      <div className="max-w-2xl text-[0.95rem] leading-relaxed text-white/55">{children}</div>
     </section>
   );
 }

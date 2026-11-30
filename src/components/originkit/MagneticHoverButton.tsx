@@ -10,7 +10,7 @@ type MagneticHoverButtonProps = {
   href?: string;
   className?: string;
   strength?: number;
-  /** "dark": ink block, bone text (default, for light grounds). "light": bone block, ink text (for #0E0E0E blocks). */
+  /** "dark": solid blue fill, primary CTA (default). "light": outline blue, secondary CTA. */
   variant?: "dark" | "light";
 };
 
@@ -45,11 +45,11 @@ export function MagneticHoverButton({
 
   const isDark = variant === "dark";
   const base =
-    "group relative isolate inline-flex items-center justify-center overflow-hidden rounded-none border px-8 py-4 text-[0.95rem] font-semibold uppercase tracking-[0.04em] transition-colors duration-200";
+    "group relative isolate inline-flex items-center justify-center overflow-hidden rounded-full border px-8 py-4 text-[0.95rem] font-semibold tracking-tight transition-colors duration-200";
   const palette = isDark
-    ? "border-[#0E0E0E] bg-[#0E0E0E] text-[#F4F3EF]"
-    : "border-[#F4F3EF] bg-[#F4F3EF] text-[#0E0E0E]";
-  const sweep = isDark ? "bg-[#33322C]" : "bg-[#C9C7BE]";
+    ? "border-[#3d3dff] bg-[#3d3dff] text-white"
+    : "border-white/20 bg-transparent text-[#F3F4FB] hover:border-[#6366ff]";
+  const sweep = isDark ? "bg-[#6366ff]" : "bg-[#3d3dff]/15";
 
   const content = (
     <>
@@ -66,12 +66,13 @@ export function MagneticHoverButton({
   );
 
   if (href) {
+    const isExternal = /^https?:\/\//.test(href);
     return (
       <motion.a
         ref={ref}
         href={href}
-        target="_blank"
-        rel="noopener noreferrer"
+        target={isExternal ? "_blank" : undefined}
+        rel={isExternal ? "noopener noreferrer" : undefined}
         onClick={onClick}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}

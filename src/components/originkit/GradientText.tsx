@@ -8,12 +8,12 @@ type GradientTextProps = {
   className?: string;
   colors?: string[];
   speed?: number;
-  /** Use the light (bone) sweep instead of the dark (carbon) one — for text on #0E0E0E blocks. */
+  /** Use the plain white sweep instead of the default blue one. */
   invert?: boolean;
 };
 
-const CARBON = ["#0E0E0E", "#53524C", "#0E0E0E"];
-const BONE = ["#F4F3EF", "#C9C7BE", "#F4F3EF"];
+const BLUE = ["#3d3dff", "#8b8dff", "#2927e4", "#3d3dff"];
+const WHITE = ["#F3F4FB", "#C9CBE0", "#F3F4FB"];
 
 export function GradientText({
   children,
@@ -22,7 +22,7 @@ export function GradientText({
   speed = 6,
   invert = false,
 }: GradientTextProps) {
-  const resolved = colors ?? (invert ? BONE : CARBON);
+  const resolved = colors ?? (invert ? WHITE : BLUE);
   const gradient = `linear-gradient(90deg, ${resolved.join(", ")})`;
 
   return (

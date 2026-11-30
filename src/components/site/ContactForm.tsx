@@ -1,5 +1,6 @@
 "use client";
 
+import { Building2, MessageCircle, Target, User } from "lucide-react";
 import { useState } from "react";
 
 export function ContactForm() {
@@ -33,11 +34,9 @@ export function ContactForm() {
 
   if (status === "sent") {
     return (
-      <div className="border border-[#F4F3EF]/20 bg-[#F4F3EF]/5 p-8 text-center">
-        <p className="font-[family-name:var(--font-display)] text-xl uppercase tracking-tight text-[#F4F3EF]">
-          Recibido
-        </p>
-        <p className="mt-2 text-sm text-[#C9C7BE]">
+      <div className="rounded-2xl border border-[#3d3dff]/30 bg-[#3d3dff]/5 p-8 text-center">
+        <p className="text-xl font-semibold text-[#8b8dff]">Recibido</p>
+        <p className="mt-2 text-sm text-white/60">
           Te escribimos por WhatsApp en menos de un día hábil.
         </p>
       </div>
@@ -45,20 +44,23 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-      <Field label="Nombre" name="nombre" />
-      <Field label="Negocio" name="negocio" />
-      <Field label="WhatsApp" name="whatsapp" type="tel" />
-      <Field label="Objetivo principal" name="objetivo" />
+    <form
+      onSubmit={handleSubmit}
+      className="grid grid-cols-1 gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:grid-cols-2 sm:p-8"
+    >
+      <Field label="Nombre" name="nombre" icon={User} />
+      <Field label="Negocio" name="negocio" icon={Building2} />
+      <Field label="WhatsApp" name="whatsapp" type="tel" icon={MessageCircle} />
+      <Field label="Objetivo principal" name="objetivo" icon={Target} />
       <button
         type="submit"
         disabled={status === "sending"}
-        className="col-span-full mt-2 border border-[#F4F3EF] bg-[#F4F3EF] px-8 py-4 text-sm font-semibold uppercase tracking-wide text-[#0E0E0E] transition-colors hover:bg-transparent hover:text-[#F4F3EF] disabled:opacity-60"
+        className="col-span-full mt-2 rounded-full bg-[#3d3dff] px-8 py-4 text-sm font-semibold text-white transition-colors hover:bg-[#6366ff] disabled:opacity-60"
       >
         {status === "sending" ? "Enviando…" : "Quiero mi diagnóstico gratis"}
       </button>
       {status === "error" && (
-        <p className="col-span-full text-sm text-[#E8604C]">
+        <p className="col-span-full text-sm text-[#ff6b6b]">
           No se pudo enviar. Escríbenos directo por WhatsApp.
         </p>
       )}
@@ -70,21 +72,24 @@ function Field({
   label,
   name,
   type = "text",
+  icon: Icon,
 }: {
   label: string;
   name: string;
   type?: string;
+  icon: React.ComponentType<{ className?: string }>;
 }) {
   return (
     <label className="block text-left">
-      <span className="mb-2 block text-xs font-medium uppercase tracking-wide text-[#8A897F]">
+      <span className="mb-2 flex items-center gap-1.5 text-xs font-medium uppercase tracking-wide text-white/40">
+        <Icon className="h-3.5 w-3.5" />
         {label}
       </span>
       <input
         required
         type={type}
         name={name}
-        className="w-full border-0 border-b border-[#F4F3EF]/30 bg-transparent py-2 text-[#F4F3EF] outline-none transition-colors placeholder:text-[#6B6B66] focus:border-[#F4F3EF]"
+        className="w-full border-0 border-b border-white/20 bg-transparent py-2 text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#6366ff]"
       />
     </label>
   );

@@ -1,5 +1,7 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
+import { Plus } from "lucide-react";
 import { useState } from "react";
 
 const QUESTIONS = [
@@ -33,40 +35,69 @@ export function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <div className="divide-y divide-[#0E0E0E]/10 border-t border-[#0E0E0E]/10">
-      {QUESTIONS.map((item, i) => {
-        const isOpen = open === i;
-        return (
-          <div key={item.q}>
-            <button
-              type="button"
-              onClick={() => setOpen(isOpen ? null : i)}
-              className="flex w-full items-center justify-between gap-6 py-6 text-left"
-              aria-expanded={isOpen}
-            >
-              <span className="font-[family-name:var(--font-display)] text-lg uppercase tracking-tight text-[#0E0E0E] sm:text-xl">
-                {item.q}
-              </span>
-              <span
-                className={`shrink-0 font-[family-name:var(--font-mono)] text-xl text-[#8A897F] transition-transform duration-300 ${
-                  isOpen ? "rotate-45" : ""
-                }`}
+    <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.4fr]">
+      <div>
+        <p className="mb-4 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#2927e4]/70">
+          Preguntas frecuentes
+        </p>
+        <h2 className="text-4xl leading-[1.08] text-[#0a0a12] sm:text-5xl">
+          Lo que nos preguntan{" "}
+          <span className="font-[family-name:var(--font-serif)] italic font-normal text-[#2927e4]">
+            antes de empezar
+          </span>
+        </h2>
+        <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#0a0a12]/55">
+          Si tu pregunta no está aquí, escríbenos y te respondemos directo
+          por WhatsApp.
+        </p>
+      </div>
+
+      <div className="divide-y divide-[#0a0a12]/10 border-t border-[#0a0a12]/10">
+        {QUESTIONS.map((item, i) => {
+          const isOpen = open === i;
+          return (
+            <div key={item.q}>
+              <button
+                type="button"
+                onClick={() => setOpen(isOpen ? null : i)}
+                className="flex w-full items-center justify-between gap-6 py-6 text-left"
+                aria-expanded={isOpen}
               >
-                +
-              </span>
-            </button>
-            <div
-              className={`grid overflow-hidden transition-all duration-300 ease-out ${
-                isOpen ? "grid-rows-[1fr] pb-6 opacity-100" : "grid-rows-[0fr] opacity-0"
-              }`}
-            >
-              <div className="min-h-0">
-                <p className="max-w-2xl text-sm leading-relaxed text-[#53524C]">{item.a}</p>
-              </div>
+                <span
+                  className={`text-lg font-medium transition-colors sm:text-xl ${
+                    isOpen ? "text-[#2927e4]" : "text-[#0a0a12]"
+                  }`}
+                >
+                  {item.q}
+                </span>
+                <motion.span
+                  animate={{ rotate: isOpen ? 45 : 0 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className={`shrink-0 ${isOpen ? "text-[#2927e4]" : "text-[#0a0a12]/35"}`}
+                >
+                  <Plus className="h-5 w-5" strokeWidth={1.75} />
+                </motion.span>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    key="content"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                    className="overflow-hidden"
+                  >
+                    <p className="max-w-2xl pb-6 text-sm leading-relaxed text-[#0a0a12]/55">
+                      {item.a}
+                    </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
     </div>
   );
 }

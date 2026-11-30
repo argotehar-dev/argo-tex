@@ -2,9 +2,9 @@
 
 import { motion, useMotionValue, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { GoogleCalendarIcon, WhatsAppIcon } from "./icons";
+import { ExcelIcon, GoogleCalendarIcon, WhatsAppIcon } from "./icons";
 
-const STEP_MS = 3400;
+const STEP_MS = 3200;
 
 export function WhatsAppCalendarDemo() {
   const ref = useRef<HTMLDivElement>(null);
@@ -18,7 +18,7 @@ export function WhatsAppCalendarDemo() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setStep((s) => (s + 1) % 4), STEP_MS);
+    const id = setInterval(() => setStep((s) => (s + 1) % 5), STEP_MS);
     return () => clearInterval(id);
   }, []);
 
@@ -45,17 +45,17 @@ export function WhatsAppCalendarDemo() {
     >
       <motion.div
         style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="relative rounded-none border border-[#0E0E0E]/15 bg-white shadow-[0_40px_80px_-30px_rgba(14,14,14,0.45)]"
+        className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e16] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)]"
       >
-        <div className="flex items-center gap-3 border-b border-[#0E0E0E]/10 bg-[#0E0E0E] px-5 py-4">
+        <div className="flex items-center gap-3 border-b border-white/10 bg-[#0a0b12] px-5 py-4">
           <WhatsAppIcon className="h-7 w-7 shrink-0" />
           <div>
-            <p className="text-sm font-semibold text-[#F4F3EF]">Clínica Dental Rivas</p>
-            <p className="text-xs text-[#8A897F]">Agente activo &middot; en línea</p>
+            <p className="text-sm font-semibold text-white">Clínica Dental Rivas</p>
+            <p className="text-xs text-white/40">Agente activo &middot; en línea</p>
           </div>
         </div>
 
-        <div className="flex min-h-[260px] flex-col justify-end gap-3 bg-[#ECEADF] p-5">
+        <div className="flex min-h-[260px] flex-col justify-end gap-3 bg-[#111320] p-5">
           <AnimatePresence initial={false}>
             {step >= 0 && (
               <Bubble key="patient" align="left" delay={0}>
@@ -77,20 +77,39 @@ export function WhatsAppCalendarDemo() {
           <AnimatePresence>
             {step >= 3 && (
               <motion.div
+                key="calendar"
                 initial={{ opacity: 0, y: 16, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.4, ease: "easeOut" }}
-                className="flex items-center gap-3 border border-[#0E0E0E]/15 bg-white px-4 py-3"
+                className="flex items-center gap-3 rounded-lg border border-[#3d3dff]/30 bg-[#0a0b12] px-4 py-3"
               >
-                <GoogleCalendarIcon className="h-8 w-8 shrink-0" />
+                <GoogleCalendarIcon className="h-7 w-7 shrink-0" />
                 <div className="leading-tight">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-[#34A853]">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-[#8b8dff]">
                     Cita confirmada
                   </p>
-                  <p className="text-sm font-medium text-[#0E0E0E]">
+                  <p className="text-sm font-medium text-white">
                     Mañana &middot; 4:30 pm &middot; Dr. Rivas
                   </p>
+                </div>
+              </motion.div>
+            )}
+            {step >= 4 && (
+              <motion.div
+                key="sheets"
+                initial={{ opacity: 0, y: 16, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.4, ease: "easeOut" }}
+                className="flex items-center gap-3 rounded-lg border border-white/10 bg-[#0a0b12] px-4 py-3"
+              >
+                <ExcelIcon className="h-7 w-7 shrink-0" />
+                <div className="leading-tight">
+                  <p className="text-xs font-semibold uppercase tracking-wide text-white/50">
+                    Registro en Sheets
+                  </p>
+                  <p className="text-sm font-medium text-white">María Rivas &middot; fila añadida</p>
                 </div>
               </motion.div>
             )}
@@ -115,10 +134,10 @@ function Bubble({
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay, ease: "easeOut" }}
-      className={`max-w-[80%] px-4 py-2.5 text-sm leading-snug ${
+      className={`max-w-[80%] rounded-xl px-4 py-2.5 text-sm leading-snug ${
         align === "right"
-          ? "ml-auto bg-[#0E0E0E] text-[#F4F3EF]"
-          : "bg-white text-[#0E0E0E] shadow-sm"
+          ? "ml-auto rounded-br-none bg-[#3d3dff] text-white"
+          : "rounded-bl-none bg-white/[0.08] text-white/80"
       }`}
     >
       {children}
