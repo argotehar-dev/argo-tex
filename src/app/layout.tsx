@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Playfair_Display, Geist_Mono } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif, Playfair_Display, Geist_Mono } from "next/font/google";
+import { Scene3D } from "@/components/site/Scene3D";
+import { SmoothScroll } from "@/components/site/SmoothScroll";
 import "./globals.css";
 
 const sans = Instrument_Sans({
@@ -13,6 +15,15 @@ const serif = Playfair_Display({
   subsets: ["latin"],
   style: ["normal", "italic"],
   weight: ["400", "500", "600", "700", "800"],
+});
+
+// Dedicated to the new video Hero's pretitle only — keeps --font-serif (Playfair)
+// untouched everywhere else in the site.
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  weight: ["400"],
 });
 
 const mono = Geist_Mono({
@@ -32,15 +43,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       data-type="service"
-      className={`${sans.variable} ${serif.variable} ${mono.variable} h-full antialiased`}
+      className={`${sans.variable} ${serif.variable} ${instrumentSerif.variable} ${mono.variable} h-full antialiased`}
     >
       <head>
         <meta name="page-type" content="service" />
         <meta name="site-kind" content="other" />
-        <meta name="theme-color" content="#07070d" />
+        <meta name="theme-color" content="#080808" />
       </head>
-      <body className="min-h-full flex flex-col bg-[#07070d] text-[#F3F4FB]">
-        {children}
+      <body className="min-h-full flex flex-col bg-[#080808] text-[#F5F5F5]">
+        <Scene3D />
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

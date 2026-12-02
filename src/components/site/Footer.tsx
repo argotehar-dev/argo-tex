@@ -7,12 +7,12 @@ import { WHATSAPP_LINK } from "./whatsapp";
 
 const NAV_LINKS = [
   { label: "Inicio", href: "#top" },
-  { label: "Plataforma", href: "#plataforma" },
-  { label: "Proyectos", href: "#proyectos" },
+  { label: "Sistema", href: "#sistema" },
+  { label: "Demos", href: "#proyectos" },
 ];
 
 const USEFUL_LINKS = [
-  { label: "Nosotros", href: "#nosotros" },
+  { label: "Proceso", href: "#proceso" },
   { label: "Preguntas", href: "#preguntas" },
   { label: "Privacidad", href: "/privacidad" },
 ];

@@ -37,22 +37,20 @@ export function Faq() {
   return (
     <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.4fr]">
       <div>
-        <p className="mb-4 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#2927e4]/70">
-          Preguntas frecuentes
+        <p className="mb-4 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#8b8dff]/70">
+          [ Preguntas ]
         </p>
-        <h2 className="text-4xl leading-[1.08] text-[#0a0a12] sm:text-5xl">
+        <h2 className="text-4xl leading-[1.08] text-white sm:text-5xl">
           Lo que nos preguntan{" "}
-          <span className="font-[family-name:var(--font-serif)] italic font-normal text-[#2927e4]">
-            antes de empezar
-          </span>
+          <span className="font-[family-name:var(--font-serif)] italic font-normal">antes de empezar</span>
         </h2>
-        <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#0a0a12]/55">
+        <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/55">
           Si tu pregunta no está aquí, escríbenos y te respondemos directo
           por WhatsApp.
         </p>
       </div>
 
-      <div className="divide-y divide-[#0a0a12]/10 border-t border-[#0a0a12]/10">
+      <div className="divide-y divide-white/10 border-t border-white/10">
         {QUESTIONS.map((item, i) => {
           const isOpen = open === i;
           return (
@@ -65,7 +63,7 @@ export function Faq() {
               >
                 <span
                   className={`text-lg font-medium transition-colors sm:text-xl ${
-                    isOpen ? "text-[#2927e4]" : "text-[#0a0a12]"
+                    isOpen ? "text-[#8b8dff]" : "text-white"
                   }`}
                 >
                   {item.q}
@@ -73,7 +71,7 @@ export function Faq() {
                 <motion.span
                   animate={{ rotate: isOpen ? 45 : 0 }}
                   transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  className={`shrink-0 ${isOpen ? "text-[#2927e4]" : "text-[#0a0a12]/35"}`}
+                  className={`shrink-0 ${isOpen ? "text-[#8b8dff]" : "text-white/35"}`}
                 >
                   <Plus className="h-5 w-5" strokeWidth={1.75} />
                 </motion.span>
@@ -88,9 +86,7 @@ export function Faq() {
                     transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                     className="overflow-hidden"
                   >
-                    <p className="max-w-2xl pb-6 text-sm leading-relaxed text-[#0a0a12]/55">
-                      {item.a}
-                    </p>
+                    <p className="max-w-2xl pb-6 text-sm leading-relaxed text-white/55">{item.a}</p>
                   </motion.div>
                 )}
               </AnimatePresence>
