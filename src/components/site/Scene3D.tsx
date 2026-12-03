@@ -12,7 +12,7 @@ type Keyframe = { p: number; pos: Vec3; look: Vec3 };
 // Hero (frontal curve) -> Manifiesto (shift right) -> Problemas/Demos
 // (centered, behind the glass cards) -> Cierre (open vortex, pushed in).
 const KEYFRAMES: Keyframe[] = [
-  { p: 0, pos: [0, 0.2, 6.5], look: [0, 0, 0] },
+  { p: 0, pos: [0, -0.4, 6.5], look: [0, -1.3, 0] },
   { p: 0.22, pos: [3.4, 0.6, 5.2], look: [0.6, 0, 0] },
   { p: 0.55, pos: [0, -0.4, 7.2], look: [0, -0.2, 0] },
   { p: 0.82, pos: [0, 0.3, 6.8], look: [0, 0, 0] },
@@ -40,11 +40,11 @@ function sampleKeyframes(p: number): { pos: Vec3; look: Vec3 } {
   return { pos: last.pos, look: last.look };
 }
 
-// A single architectural ribbon-blade sculpture: SLAT_COUNT thin metallic
-// slats climbing a spiral path, each one tangent to the curve (like a
-// twisted staircase of blades) rather than a smooth continuous tube.
-const SLAT_COUNT = 90;
-const SLAT_GEOMETRY_ARGS: [number, number, number] = [1.05, 0.045, 0.34];
+// A silky, continuous ribbon: SLAT_COUNT thin, wide metallic lamellae packed
+// tightly along a spiral path so consecutive slats overlap into one fluid
+// organic wave rather than a stepped, separated staircase of blades.
+const SLAT_COUNT = 240;
+const SLAT_GEOMETRY_ARGS: [number, number, number] = [0.34, 0.02, 0.42];
 
 function SpiralSculpture({ spin }: { spin: boolean }) {
   const group = useRef<THREE.Group>(null);
@@ -62,7 +62,7 @@ function SpiralSculpture({ spin }: { spin: boolean }) {
       const tangentAngle = angle + Math.PI / 2;
 
       dummy.position.set(Math.cos(angle) * radius, (t - 0.5) * height, Math.sin(angle) * radius);
-      dummy.rotation.set(0, -tangentAngle, THREE.MathUtils.degToRad(18 + t * 10));
+      dummy.rotation.set(0, -tangentAngle, THREE.MathUtils.degToRad(16 + t * 14));
       dummy.updateMatrix();
       matrices.push(dummy.matrix.clone());
     }
@@ -87,11 +87,13 @@ function SpiralSculpture({ spin }: { spin: boolean }) {
       <instancedMesh ref={instancedRef} args={[undefined, undefined, SLAT_COUNT]}>
         <boxGeometry args={SLAT_GEOMETRY_ARGS} />
         <meshStandardMaterial
-          color="#d6dae8"
-          emissive="#0b1040"
-          emissiveIntensity={0.3}
-          metalness={0.78}
-          roughness={0.24}
+          color="#2e323f"
+          emissive="#1b2550"
+          emissiveIntensity={0.2}
+          metalness={0.8}
+          roughness={0.26}
+          transparent
+          opacity={0.6}
         />
       </instancedMesh>
     </group>
@@ -136,18 +138,18 @@ export function Scene3D() {
   return (
     <div className="fixed inset-0 z-0" aria-hidden="true">
       <Canvas
-        camera={{ position: [0, 0.2, 6.5], fov: 42 }}
+        camera={{ position: [0, -0.4, 6.5], fov: 42 }}
         dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: false }}
       >
         <color attach="background" args={["#080808"]} />
-        <hemisphereLight args={["#8b90c8", "#050505", 0.35]} />
+        <hemisphereLight args={["#6b6f8a", "#050505", 0.28]} />
         <ambientLight intensity={0.12} />
-        {/* Dramatic lateral key: a hard silver rim from the left */}
-        <directionalLight position={[-7, 1.5, 2]} intensity={4.2} color="#f2f3fb" />
-        {/* Deep cobalt rim from the right, carving the opposite edge */}
-        <directionalLight position={[7, -1, -1.5]} intensity={2.8} color="#1b2bb8" />
-        <pointLight position={[0, 2, 5]} intensity={0.8} color="#6b70ff" />
+        {/* Soft silver key from the left */}
+        <directionalLight position={[-7, 1.5, 2]} intensity={6.5} color="#eef0f8" />
+        {/* Very tenue steel-blue rim from the right — muted, never saturated */}
+        <directionalLight position={[7, -1, -1.5]} intensity={1.1} color="#4b5370" />
+        <pointLight position={[0, 2, 5]} intensity={0.35} color="#5c6178" />
         <SpiralSculpture spin={!prefersReducedMotion} />
         <CameraRig progressRef={progressRef} />
       </Canvas>

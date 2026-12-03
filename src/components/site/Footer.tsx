@@ -1,9 +1,18 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
-import { Mail } from "lucide-react";
 import { WHATSAPP_LINK } from "./whatsapp";
+
+// Placeholder handle — swap for the agency's real Instagram profile.
+const INSTAGRAM_LINK = "https://instagram.com/argotex";
+
+function InstagramIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 const NAV_LINKS = [
   { label: "Inicio", href: "#top" },
@@ -18,9 +27,6 @@ const USEFUL_LINKS = [
 ];
 
 export function Footer() {
-  const [email, setEmail] = useState("");
-  const [subscribed, setSubscribed] = useState(false);
-
   return (
     <div className="relative mx-auto max-w-[1300px]">
       <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-16 sm:grid-cols-[1.3fr_0.8fr_0.8fr_1fr]">
@@ -33,32 +39,28 @@ export function Footer() {
             Automatización web y agentes de WhatsApp para negocios que no
             quieren perder un cliente más por falta de respuesta.
           </p>
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              setSubscribed(true);
-            }}
-            className="mt-6 flex max-w-sm items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] p-1.5"
-          >
-            <Mail className="ml-3 h-4 w-4 shrink-0 text-white/40" />
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Tu correo"
-              className="w-full bg-transparent text-sm text-white placeholder:text-white/35 focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="shrink-0 rounded-full bg-[#3d3dff] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#6366ff]"
+          <p className="mt-4 max-w-xs font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.1em] text-white/35">
+            Medellín, Colombia · Implementaciones para clínicas y empresas en toda Latinoamérica
+          </p>
+          <div className="mt-6 flex items-center gap-3">
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-full bg-[#3d3dff] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#6366ff]"
             >
-              Suscribirme
-            </button>
-          </form>
-          {subscribed && (
-            <p className="mt-2 text-xs text-[#8b8dff]">Gracias, te avisaremos con novedades.</p>
-          )}
+              Escríbenos por WhatsApp
+            </a>
+            <a
+              href={INSTAGRAM_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Argo-tex"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:text-white"
+            >
+              <InstagramIcon className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
         <div>

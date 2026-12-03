@@ -210,7 +210,7 @@ function StaticHero({ onSeeHowItWorks }: { onSeeHowItWorks: (e: React.MouseEvent
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 70% 65% at 50% 45%, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.4) 55%, transparent 80%)",
+            "radial-gradient(ellipse 62% 48% at 50% 30%, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 55%, transparent 85%)",
         }}
       />
 
@@ -352,7 +352,7 @@ export function HeroTunnel() {
           style={{
             opacity: textOpacity,
             background:
-              "radial-gradient(ellipse 70% 65% at 50% 45%, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.4) 55%, transparent 80%)",
+              "radial-gradient(ellipse 62% 48% at 50% 30%, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.35) 55%, transparent 85%)",
           }}
           className="pointer-events-none absolute inset-0"
         />
