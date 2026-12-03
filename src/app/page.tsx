@@ -39,12 +39,28 @@ export default function Home() {
       </section>
 
       {/* 5. Proceso en 4 etapas */}
-      <section id="proceso" className="px-6 py-20 sm:px-12 sm:py-28">
+      <section id="proceso" className="relative px-6 py-20 sm:px-12 sm:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 70% at 50% 50%, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.55) 55%, transparent 80%)",
+          }}
+        />
         <Proceso />
       </section>
 
       {/* 6. FAQ */}
-      <section id="preguntas" className="px-6 py-20 sm:px-12 sm:py-28">
+      <section id="preguntas" className="relative px-6 py-20 sm:px-12 sm:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 70% at 50% 50%, rgba(8,8,8,0.88) 0%, rgba(8,8,8,0.55) 55%, transparent 80%)",
+          }}
+        />
         <div className="mx-auto max-w-[1300px]">
           <Faq />
         </div>
@@ -59,7 +75,7 @@ export default function Home() {
           <div className="relative mx-auto grid max-w-[1300px] items-start gap-16 lg:grid-cols-2">
             <div>
               <p className="mb-6 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#8b8dff]/70">
-                04 &middot; Contacto
+                06 &middot; Contacto
               </p>
               <h2 className="text-4xl leading-[1.08] text-white sm:text-5xl">
                 <GradientText>Deja de perder clientes</GradientText>

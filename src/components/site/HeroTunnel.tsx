@@ -184,11 +184,11 @@ function StaticHero({ onSeeHowItWorks }: { onSeeHowItWorks: (e: React.MouseEvent
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3d3dff]/15 mix-blend-screen"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3d3dff]/8 mix-blend-screen"
         style={{ filter: "blur(140px)" }}
       />
 
-      <div aria-hidden="true" className="absolute inset-0 opacity-35">
+      <div aria-hidden="true" className="absolute inset-0 opacity-[0.12]">
         <HeroAurora sectionRef={sectionRef} />
       </div>
 
@@ -284,7 +284,7 @@ export function HeroTunnel() {
   const textOpacity = useTransform(dissolve, [0, 1], [1, 0]);
   const beamRotate = useTransform(stageProgress, [0, 1], [0, 48]);
   const beamScale = useTransform(stageProgress, [0, 1], [1, 2.4]);
-  const beamFade = useTransform(stageProgress, [0, DISSOLVE_START, 1], [0.4, 0.4, 0]);
+  const beamFade = useTransform(stageProgress, [0, DISSOLVE_START, 1], [0.16, 0.16, 0]);
 
   function handleSeeHowItWorks(e: React.MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
@@ -310,7 +310,7 @@ export function HeroTunnel() {
         <motion.div
           aria-hidden="true"
           style={{ rotate: beamRotate, scale: beamScale, opacity: beamFade }}
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3d3dff]/25 mix-blend-screen"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[700px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#3d3dff]/10 mix-blend-screen"
         >
           <div className="h-full w-full" style={{ filter: "blur(140px)" }} />
         </motion.div>

@@ -896,7 +896,7 @@ function computeApproach(top: number, _bottom: number, _height: number, vh: numb
   return (vh - top) / (vh * 0.4);
 }
 
-const OVERLAP_FRACTION = 0.22; // share of each slide's pin window spent exiting under the next
+const OVERLAP_FRACTION = 0.32; // share of each slide's pin window spent exiting under the next
 
 function DemoSlide({ demo, index, isLast }: { demo: DemoDef; index: number; isLast: boolean }) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -919,25 +919,27 @@ function DemoSlide({ demo, index, isLast }: { demo: DemoDef; index: number; isLa
 
   const y = useTransform(enter, [0, 1], [46, 0]);
   const opacity = useTransform(enter, [0, 1], [0, 1]);
-  const scaleOut = useTransform(exit, [0, 1], [1, 0.93]);
-  const darken = useTransform(exit, [0, 1], [0, 0.45]);
+  const scaleOut = useTransform(exit, [0, 1], [1, 0.95]);
+  const darken = useTransform(exit, [0, 1], [0, 0.55]);
 
   const { Interactive } = demo;
 
   return (
     <div
       ref={wrapRef}
-      className="relative h-[185vh] sm:h-[190vh]"
-      style={{ zIndex: index + 1, marginTop: index === 0 ? 0 : "-28vh" }}
+      className="relative h-[140vh] sm:h-[145vh]"
+      style={{ zIndex: index + 1, marginTop: index === 0 ? 0 : "-52vh" }}
     >
       <motion.div
         style={{ transform: pinTransform, willChange: "transform" }}
         className="absolute inset-x-0 top-0 h-[100dvh] overflow-hidden"
       >
-        <div ref={viewRef} className="flex h-full flex-col justify-center px-5 pt-20 sm:px-10 sm:pt-16">
+        {/* top-28: cards sit a fixed distance from the viewport top within
+            their pinned slot, like a sticky-positioned stack. */}
+        <div ref={viewRef} className="flex h-full flex-col justify-start px-5 pt-28 sm:px-10 sm:pt-28">
           <motion.div
             style={{ y, opacity, scale: !isLast ? scaleOut : undefined }}
-            className="relative mx-auto flex h-[72dvh] w-full max-w-xl flex-col justify-center gap-3 sm:h-[80dvh] sm:max-w-2xl sm:gap-4"
+            className="relative mx-auto flex h-[66dvh] w-full max-w-xl flex-col justify-center gap-3 sm:h-[72dvh] sm:max-w-2xl sm:gap-4"
           >
             {!isLast && (
               <motion.div

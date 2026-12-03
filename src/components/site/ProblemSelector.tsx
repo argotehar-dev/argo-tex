@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Calendar, Globe, MessageCircleOff } from "lucide-react";
 import { useState } from "react";
+import { SpotlightOverlay, useSpotlight } from "@/components/site/Spotlight";
 
 const TABS = [
   {
@@ -34,6 +35,41 @@ const TABS = [
   },
 ];
 
+function ProblemTabButton({
+  tab,
+  isActive,
+  onSelect,
+}: {
+  tab: (typeof TABS)[number];
+  isActive: boolean;
+  onSelect: () => void;
+}) {
+  const { ref, onMouseMove } = useSpotlight<HTMLButtonElement>();
+  return (
+    <button
+      ref={ref}
+      type="button"
+      onClick={onSelect}
+      onMouseMove={onMouseMove}
+      className={`group relative flex items-start gap-3 overflow-hidden rounded-2xl border px-5 py-4 text-left transition-colors duration-300 ${
+        isActive ? "border-[#3d3dff]/50 bg-white/[0.06]" : "border-white/10 bg-white/[0.02] hover:bg-white/[0.04]"
+      }`}
+    >
+      <SpotlightOverlay />
+      <span
+        className={`font-[family-name:var(--font-mono)] text-xs uppercase tracking-wide ${
+          isActive ? "text-[#8b8dff]" : "text-white/35"
+        }`}
+      >
+        {tab.number}
+      </span>
+      <span className={`text-sm font-medium leading-snug ${isActive ? "text-white" : "text-white/60"}`}>
+        {tab.label}
+      </span>
+    </button>
+  );
+}
+
 export function ProblemSelector() {
   const [active, setActive] = useState(0);
   const current = TABS[active];
@@ -47,32 +83,9 @@ export function ProblemSelector() {
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="flex flex-col gap-2">
-          {TABS.map((tab, i) => {
-            const isActive = active === i;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActive(i)}
-                className={`flex items-start gap-3 rounded-2xl border px-5 py-4 text-left transition-colors duration-300 ${
-                  isActive
-                    ? "border-[#3d3dff]/50 bg-white/[0.06]"
-                    : "border-white/10 bg-white/[0.02] hover:bg-white/[0.04]"
-                }`}
-              >
-                <span
-                  className={`font-[family-name:var(--font-mono)] text-xs uppercase tracking-wide ${
-                    isActive ? "text-[#8b8dff]" : "text-white/35"
-                  }`}
-                >
-                  {tab.number}
-                </span>
-                <span className={`text-sm font-medium leading-snug ${isActive ? "text-white" : "text-white/60"}`}>
-                  {tab.label}
-                </span>
-              </button>
-            );
-          })}
+          {TABS.map((tab, i) => (
+            <ProblemTabButton key={tab.id} tab={tab} isActive={active === i} onSelect={() => setActive(i)} />
+          ))}
         </div>
 
         <div className="relative min-h-[320px]">

@@ -40,29 +40,41 @@ function sampleKeyframes(p: number): { pos: Vec3; look: Vec3 } {
   return { pos: last.pos, look: last.look };
 }
 
+// A single architectural ribbon-blade sculpture: SLAT_COUNT thin metallic
+// slats climbing a spiral path, each one tangent to the curve (like a
+// twisted staircase of blades) rather than a smooth continuous tube.
+const SLAT_COUNT = 90;
+const SLAT_GEOMETRY_ARGS: [number, number, number] = [1.05, 0.045, 0.34];
+
 function SpiralSculpture({ spin }: { spin: boolean }) {
   const group = useRef<THREE.Group>(null);
+  const instancedRef = useRef<THREE.InstancedMesh>(null);
 
-  const geometry = useMemo(() => {
-    const points: THREE.Vector3[] = [];
+  const layout = useMemo(() => {
     const turns = 4.5;
     const height = 7;
-    const steps = 420;
-    for (let i = 0; i <= steps; i++) {
-      const t = i / steps;
+    const matrices: THREE.Matrix4[] = [];
+    const dummy = new THREE.Object3D();
+    for (let i = 0; i < SLAT_COUNT; i++) {
+      const t = i / (SLAT_COUNT - 1);
       const angle = t * turns * Math.PI * 2;
       const radius = 1.9 - t * 1.15;
-      points.push(
-        new THREE.Vector3(
-          Math.cos(angle) * radius,
-          (t - 0.5) * height,
-          Math.sin(angle) * radius,
-        ),
-      );
+      const tangentAngle = angle + Math.PI / 2;
+
+      dummy.position.set(Math.cos(angle) * radius, (t - 0.5) * height, Math.sin(angle) * radius);
+      dummy.rotation.set(0, -tangentAngle, THREE.MathUtils.degToRad(18 + t * 10));
+      dummy.updateMatrix();
+      matrices.push(dummy.matrix.clone());
     }
-    const curve = new THREE.CatmullRomCurve3(points);
-    return new THREE.TubeGeometry(curve, steps, 0.055, 8, false);
+    return matrices;
   }, []);
+
+  useEffect(() => {
+    const mesh = instancedRef.current;
+    if (!mesh) return;
+    layout.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
+    mesh.instanceMatrix.needsUpdate = true;
+  }, [layout]);
 
   useFrame((_, delta) => {
     if (group.current && spin) {
@@ -72,15 +84,16 @@ function SpiralSculpture({ spin }: { spin: boolean }) {
 
   return (
     <group ref={group}>
-      <mesh geometry={geometry}>
+      <instancedMesh ref={instancedRef} args={[undefined, undefined, SLAT_COUNT]}>
+        <boxGeometry args={SLAT_GEOMETRY_ARGS} />
         <meshStandardMaterial
-          color="#c3c8de"
-          emissive="#1b1d4d"
-          emissiveIntensity={0.35}
-          metalness={0.55}
-          roughness={0.32}
+          color="#d6dae8"
+          emissive="#0b1040"
+          emissiveIntensity={0.3}
+          metalness={0.78}
+          roughness={0.24}
         />
-      </mesh>
+      </instancedMesh>
     </group>
   );
 }
@@ -128,11 +141,13 @@ export function Scene3D() {
         gl={{ antialias: true, alpha: false }}
       >
         <color attach="background" args={["#080808"]} />
-        <hemisphereLight args={["#aab4ff", "#080808", 0.6]} />
-        <ambientLight intensity={0.3} />
-        <directionalLight position={[4, 6, 5]} intensity={3.2} color="#ffffff" />
-        <directionalLight position={[-5, -3, -4]} intensity={1.6} color="#5b5bff" />
-        <pointLight position={[0, 0, 4]} intensity={1.2} color="#8b8dff" />
+        <hemisphereLight args={["#8b90c8", "#050505", 0.35]} />
+        <ambientLight intensity={0.12} />
+        {/* Dramatic lateral key: a hard silver rim from the left */}
+        <directionalLight position={[-7, 1.5, 2]} intensity={4.2} color="#f2f3fb" />
+        {/* Deep cobalt rim from the right, carving the opposite edge */}
+        <directionalLight position={[7, -1, -1.5]} intensity={2.8} color="#1b2bb8" />
+        <pointLight position={[0, 2, 5]} intensity={0.8} color="#6b70ff" />
         <SpiralSculpture spin={!prefersReducedMotion} />
         <CameraRig progressRef={progressRef} />
       </Canvas>

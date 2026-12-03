@@ -5,6 +5,7 @@ import { Clock3, MoonStar, ShieldCheck } from "lucide-react";
 import { useRef } from "react";
 import { GradientText } from "@/components/originkit/GradientText";
 import { useScrollEdgeProgress } from "@/components/site/useScrollEdgeProgress";
+import { SpotlightOverlay, useSpotlight } from "@/components/site/Spotlight";
 
 const MANIFESTO =
   "Argo-tex une tu página web, un agente de WhatsApp con IA y tu agenda en un solo sistema: lo que antes eran tres herramientas sueltas ahora responde, califica y agenda por ti, incluso mientras duermes.";
@@ -33,6 +34,26 @@ function Word({ word, progress, index, total }: { word: string; progress: Motion
     <>
       <motion.span style={{ opacity, filter: blur }}>{word}</motion.span>{" "}
     </>
+  );
+}
+
+function MetricCard({ metric }: { metric: (typeof METRICS)[number] }) {
+  const { ref, onMouseMove } = useSpotlight();
+  return (
+    <div
+      ref={ref}
+      onMouseMove={onMouseMove}
+      className="group relative flex flex-col gap-4 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur-sm"
+    >
+      <SpotlightOverlay />
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3d3dff]/15 text-[#8b8dff]">
+        <metric.icon className="h-5 w-5" strokeWidth={1.75} />
+      </span>
+      <p className="text-4xl text-white">{metric.value}</p>
+      <p className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.15em] text-white/50">
+        {metric.label}
+      </p>
+    </div>
   );
 }
 
@@ -65,18 +86,7 @@ export function SistemaManifiesto() {
 
       <div className="mt-16 grid grid-cols-1 gap-5 sm:grid-cols-3">
         {METRICS.map((metric) => (
-          <div
-            key={metric.label}
-            className="flex flex-col gap-4 rounded-2xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur-sm"
-          >
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#3d3dff]/15 text-[#8b8dff]">
-              <metric.icon className="h-5 w-5" strokeWidth={1.75} />
-            </span>
-            <p className="text-4xl text-white">{metric.value}</p>
-            <p className="font-[family-name:var(--font-mono)] text-[0.65rem] uppercase tracking-[0.15em] text-white/50">
-              {metric.label}
-            </p>
-          </div>
+          <MetricCard key={metric.label} metric={metric} />
         ))}
       </div>
     </div>
