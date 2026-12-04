@@ -62,7 +62,10 @@ export function Proceso() {
       <p className="mb-5 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#8b8dff]/70">
         [ Proceso ]
       </p>
-      <h2 className="mb-10 max-w-2xl text-4xl leading-[1.08] text-white sm:text-5xl">Cuatro etapas, 14 días</h2>
+      <h2 className="mb-10 max-w-2xl text-4xl leading-[1.08] text-white sm:text-5xl">
+        Cuatro etapas,{" "}
+        <span className="font-[family-name:var(--font-serif)] italic font-normal">14 días</span>
+      </h2>
       <div className="border-b border-white/10">
         {STAGES.map((stage, i) => (
           <Stage key={stage.number} stage={stage} index={i} />

@@ -100,6 +100,18 @@ export default function Home() {
               <p className="mt-5 font-[family-name:var(--font-mono)] text-[0.7rem] uppercase tracking-wide text-white/40">
                 Te respondemos con una propuesta a medida en menos de 48 horas
               </p>
+              <ul className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6">
+                {[
+                  "Sin contratos de permanencia",
+                  "100% propiedad de tu número y datos",
+                  "Atención directa con el equipo técnico en Colombia",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5 text-sm text-white/55">
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#6366ff]" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </div>
             <div>
               <ContactForm />

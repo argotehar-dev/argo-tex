@@ -6,7 +6,7 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
-import { Check, Globe, RotateCcw, Sparkles } from "lucide-react";
+import { Calendar, Check, Globe, MousePointerClick, RotateCcw, Sparkles, Star } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { GoogleCalendarIcon, WhatsAppIcon } from "@/components/site/icons";
 import { useScrollEdgeProgress } from "@/components/site/useScrollEdgeProgress";
@@ -68,8 +68,12 @@ function WordReveal({
   const f = useTransform(progress, (p) => clamp((p - from) / (to - from), 0, 1));
   const y = useTransform(f, (v) => (1 - v) * 22);
   const filter = useTransform(f, (v) => `blur(${(1 - v) * 7}px)`);
+  const isAccent = index > 0;
   return (
-    <motion.span style={{ y, opacity: f, filter }}>
+    <motion.span
+      style={{ y, opacity: f, filter }}
+      className={isAccent ? "font-[family-name:var(--font-serif)] italic font-normal" : undefined}
+    >
       {word}
     </motion.span>
   );
@@ -424,21 +428,128 @@ function LiveBadge() {
   );
 }
 
-function BusinessTabs({ active, onSelect }: { active: Business["id"]; onSelect: (id: Business["id"]) => void }) {
+type ActiveId = Business["id"] | "web";
+
+const TAB_DEFS: { id: ActiveId; label: string }[] = [
+  ...BUSINESSES.map((b) => ({ id: b.id as ActiveId, label: b.tabLabel })),
+  { id: "web", label: "Página Web" },
+];
+
+function BusinessTabs({ active, onSelect }: { active: ActiveId; onSelect: (id: ActiveId) => void }) {
   return (
     <div className="mx-auto mb-8 flex w-fit gap-1 rounded-full border border-white/10 bg-white/[0.03] p-1">
-      {BUSINESSES.map((b) => (
+      {TAB_DEFS.map((tab) => (
         <button
-          key={b.id}
+          key={tab.id}
           type="button"
-          onClick={() => onSelect(b.id)}
+          onClick={() => onSelect(tab.id)}
           className={`rounded-full px-4 py-2 text-xs font-medium transition-colors sm:px-5 sm:text-sm ${
-            active === b.id ? "bg-white text-[#0a0a12]" : "text-white/55 hover:text-white"
+            active === tab.id ? "bg-white text-[#0a0a12]" : "text-white/55 hover:text-white"
           }`}
         >
-          {b.tabLabel}
+          {tab.label}
         </button>
       ))}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Vista previa de landing: mock clicable de una página de alta conversión
+// ---------------------------------------------------------------------------
+
+function WebPreview() {
+  const [toast, setToast] = useState<string | null>(null);
+  const toastTimer = useRef<number | undefined>(undefined);
+
+  function flash(message: string) {
+    if (toastTimer.current) window.clearTimeout(toastTimer.current);
+    setToast(message);
+    toastTimer.current = window.setTimeout(() => setToast(null), 1800);
+  }
+
+  return (
+    <div className="relative mx-auto h-[500px] max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e16] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:h-[520px]">
+      <div className="flex items-center gap-2 border-b border-white/10 bg-[#0a0b12] px-4 py-2.5">
+        <div className="flex gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+          <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
+        </div>
+        <div className="mx-auto flex items-center gap-1.5 rounded-md bg-white/[0.05] px-3 py-1 text-[10px] text-white/40">
+          <Globe className="h-3 w-3" />
+          clinicasonrisaplena.com
+        </div>
+      </div>
+
+      <div className="no-scrollbar h-full overflow-y-auto bg-[#0d0e16]">
+        <div className="flex flex-col items-center gap-4 px-6 py-10 text-center">
+          <span className="rounded-full border border-[#3d3dff]/30 bg-[#3d3dff]/10 px-3 py-1 text-[10px] uppercase tracking-wide text-[#8b8dff]">
+            Clínica Sonrisa Plena
+          </span>
+          <h3 className="max-w-md text-2xl leading-[1.15] text-white sm:text-3xl">
+            Tu sonrisa, en manos expertas
+          </h3>
+          <p className="max-w-sm text-sm leading-relaxed text-white/55">
+            Agenda tu valoración en menos de un minuto, sin llamadas ni esperas.
+          </p>
+          <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => flash("Esto abriría tu agente de WhatsApp real")}
+              className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-xs font-semibold text-[#0a0a12] transition-transform hover:scale-[1.03] sm:text-sm"
+            >
+              <MousePointerClick className="h-3.5 w-3.5" />
+              Agendar cita
+            </button>
+            <button
+              type="button"
+              onClick={() => flash("Esto llevaría a la sección de servicios")}
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-xs font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white sm:text-sm"
+            >
+              Ver servicios
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 border-t border-white/10 px-6 py-6 sm:grid-cols-3">
+          {[
+            { icon: Star, label: "Limpieza dental", detail: "$120.000" },
+            { icon: Calendar, label: "Ortodoncia", detail: "Desde $350.000" },
+            { icon: Check, label: "Blanqueamiento", detail: "$180.000" },
+          ].map((service) => (
+            <button
+              key={service.label}
+              type="button"
+              onClick={() => flash(`Esto abriría el detalle de "${service.label}"`)}
+              className="flex flex-col items-start gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-4 text-left transition-colors hover:border-[#3d3dff]/40 hover:bg-[#3d3dff]/5"
+            >
+              <service.icon className="h-4 w-4 text-[#8b8dff]" />
+              <span className="text-xs font-medium text-white">{service.label}</span>
+              <span className="text-[11px] text-white/45">{service.detail}</span>
+            </button>
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between border-t border-white/10 px-6 py-4 text-[10px] text-white/35">
+          <span>© Clínica Sonrisa Plena</span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#8b8dff]" />
+            Agente de WhatsApp conectado
+          </span>
+        </div>
+      </div>
+
+      {toast && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0 }}
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-[#1b1c2b] px-4 py-2 text-[11px] font-medium text-white shadow-[0_16px_30px_-14px_rgba(0,0,0,0.6)]"
+        >
+          {toast}
+        </motion.div>
+      )}
     </div>
   );
 }
@@ -524,8 +635,8 @@ function StaticDemos() {
 
 export function DemosShowcase() {
   const prefersReducedMotion = useReducedMotion();
-  const [active, setActive] = useState<Business["id"]>("odontologica");
-  const business = BUSINESSES.find((b) => b.id === active) ?? BUSINESSES[0];
+  const [active, setActive] = useState<ActiveId>("odontologica");
+  const business = BUSINESSES.find((b) => b.id === active);
 
   if (prefersReducedMotion) {
     return <StaticDemos />;
@@ -536,7 +647,7 @@ export function DemosShowcase() {
       <IntroTitle />
       <LiveBadge />
       <BusinessTabs active={active} onSelect={setActive} />
-      <DemoSplit key={active} business={business} />
+      {business ? <DemoSplit key={active} business={business} /> : <WebPreview key="web" />}
       <div className="mt-10 flex justify-center">
         <a
           href="#contacto"

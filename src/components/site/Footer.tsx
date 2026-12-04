@@ -4,16 +4,6 @@ import { WHATSAPP_LINK } from "./whatsapp";
 // Placeholder handle — swap for the agency's real Instagram profile.
 const INSTAGRAM_LINK = "https://instagram.com/argotex";
 
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden="true">
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
 const NAV_LINKS = [
   { label: "Inicio", href: "#top" },
   { label: "Sistema", href: "#sistema" },
@@ -42,25 +32,6 @@ export function Footer() {
           <p className="mt-4 max-w-xs font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.1em] text-white/35">
             Medellín, Colombia · Implementaciones para clínicas y empresas en toda Latinoamérica
           </p>
-          <div className="mt-6 flex items-center gap-3">
-            <a
-              href={WHATSAPP_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full bg-[#3d3dff] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white transition-colors hover:bg-[#6366ff]"
-            >
-              Escríbenos por WhatsApp
-            </a>
-            <a
-              href={INSTAGRAM_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram de Argo-tex"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-white/60 transition-colors hover:text-white"
-            >
-              <InstagramIcon className="h-4 w-4" />
-            </a>
-          </div>
         </div>
 
         <div>
@@ -103,7 +74,16 @@ export function Footer() {
                 WhatsApp
               </a>
             </li>
-            <li>hola@argo-tex.com</li>
+            <li>
+              <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                Instagram @argotex
+              </a>
+            </li>
+            <li>
+              <a href="mailto:hola@argo-tex.com" className="hover:text-white">
+                hola@argo-tex.com
+              </a>
+            </li>
           </ul>
         </div>
       </div>

@@ -219,7 +219,7 @@ function StaticHero({ onSeeHowItWorks }: { onSeeHowItWorks: (e: React.MouseEvent
           <span className="font-[family-name:var(--font-instrument-serif)] text-[30px] leading-[1.15] text-white sm:text-4xl lg:text-[48px]">
             Aunque estés con un paciente,
           </span>
-          <span className="bg-gradient-to-b from-white via-white to-[#b4c0ff] bg-clip-text text-transparent font-[family-name:var(--font-sans)] text-6xl font-semibold leading-[0.9] tracking-tighter sm:text-8xl lg:text-[136px]">
+          <span className="bg-gradient-to-b from-white via-white to-[#b4c0ff] bg-clip-text text-transparent font-[family-name:var(--font-serif)] italic text-6xl font-normal leading-[0.95] tracking-tight sm:text-8xl lg:text-[136px]">
             tu negocio responde
           </span>
         </h1>
@@ -374,7 +374,7 @@ export function HeroTunnel() {
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.2, duration: 0.6 }}
-            className="bg-gradient-to-b from-white via-white to-[#b4c0ff] bg-clip-text text-transparent font-[family-name:var(--font-sans)] text-6xl font-semibold leading-[0.9] tracking-tighter sm:text-8xl lg:text-[136px]"
+            className="bg-gradient-to-b from-white via-white to-[#b4c0ff] bg-clip-text text-transparent font-[family-name:var(--font-serif)] italic text-6xl font-normal leading-[0.95] tracking-tight sm:text-8xl lg:text-[136px]"
           >
             tu negocio responde
           </motion.span>

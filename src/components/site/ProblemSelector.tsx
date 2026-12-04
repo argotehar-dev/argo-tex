@@ -60,7 +60,7 @@ function clamp(v: number, min: number, max: number) {
 const STICKY_OFFSET = 112;
 
 function computeCoverProgress(_top: number, bottom: number, _height: number, vh: number) {
-  const window_ = vh * 0.6;
+  const window_ = vh * 0.45;
   return 1 - clamp((bottom - STICKY_OFFSET) / window_, 0, 1);
 }
 
@@ -81,13 +81,13 @@ function ProblemCard({
   const { ref: spotRef, onMouseMove } = useSpotlight<HTMLDivElement>();
 
   return (
-    <div ref={wrapRef} className="relative lg:h-[85vh]" style={{ zIndex: index + 1 }}>
+    <div ref={wrapRef} className="relative lg:h-[58vh]" style={{ zIndex: index + 1 }}>
       <div className="lg:sticky lg:top-28">
         <motion.div
           ref={spotRef}
           onMouseMove={onMouseMove}
           style={{ scale: enableStackMotion && !isLast ? scale : undefined }}
-          className="group relative flex flex-col gap-6 overflow-hidden rounded-3xl border border-white/10 bg-[#111111] p-8 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)] sm:p-10"
+          className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-white/10 bg-[#111111] p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)] sm:p-8"
         >
           <div
             aria-hidden="true"
@@ -133,7 +133,10 @@ export function ProblemSelector() {
           <p className="mb-5 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#8b8dff]/70">
             02 · Problemas
           </p>
-          <h2 className="max-w-sm text-4xl leading-[1.08] text-white sm:text-5xl">Empieza por tu problema</h2>
+          <h2 className="max-w-sm text-4xl leading-[1.08] text-white sm:text-5xl">
+            Empieza por{" "}
+            <span className="font-[family-name:var(--font-serif)] italic font-normal">tu problema</span>
+          </h2>
         </div>
 
         <div className="flex flex-col gap-6 lg:block lg:gap-0">
