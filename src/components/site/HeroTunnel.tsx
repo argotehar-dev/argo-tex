@@ -234,6 +234,7 @@ function StaticHero({ onSeeHowItWorks }: { onSeeHowItWorks: (e: React.MouseEvent
             href={WHATSAPP_LINK}
             target="_blank"
             rel="noopener noreferrer"
+            data-cursor="Agendar"
             className="group flex items-center gap-4 rounded-full bg-white pl-6 pr-2 py-2 transition-shadow duration-300 hover:shadow-[0_0_28px_6px_rgba(99,102,255,0.35),0_0_14px_rgba(255,255,255,0.4)]"
           >
             <span className="text-lg font-medium text-[#0a0400]">Agenda tu demo gratis</span>
@@ -243,7 +244,7 @@ function StaticHero({ onSeeHowItWorks }: { onSeeHowItWorks: (e: React.MouseEvent
           </a>
 
           <a
-            href="#plataforma"
+            href="#sistema"
             onClick={onSeeHowItWorks}
             className="group flex items-center gap-2 rounded-lg px-4 py-2 text-white/70 backdrop-blur-sm transition-colors hover:bg-white/5 hover:text-white"
           >
@@ -402,6 +403,7 @@ export function HeroTunnel() {
             rel="noopener noreferrer"
             whileHover={{ scale: 1.03 }}
             transition={{ duration: 0.2 }}
+            data-cursor="Agendar"
             className="group flex items-center gap-4 rounded-full bg-white pl-6 pr-2 py-2 transition-shadow duration-300 hover:shadow-[0_0_28px_6px_rgba(99,102,255,0.35),0_0_14px_rgba(255,255,255,0.4)]"
           >
             <span className="text-lg font-medium text-[#0a0400]">
@@ -413,7 +415,7 @@ export function HeroTunnel() {
           </motion.a>
 
           <a
-            href="#plataforma"
+            href="#sistema"
             onClick={handleSeeHowItWorks}
             className="group flex items-center gap-2 rounded-lg px-4 py-2 text-white/70 backdrop-blur-sm transition-colors hover:bg-white/5 hover:text-white"
           >

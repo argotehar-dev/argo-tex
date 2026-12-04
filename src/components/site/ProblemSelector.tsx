@@ -87,6 +87,7 @@ function ProblemCard({
           ref={spotRef}
           onMouseMove={onMouseMove}
           style={{ scale: enableStackMotion && !isLast ? scale : undefined }}
+          data-cursor="Explorar"
           className="group relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-white/10 bg-[#111111] p-6 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.85)] sm:p-8"
         >
           <div

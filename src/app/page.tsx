@@ -93,7 +93,7 @@ export default function Home() {
                 quedaría tu web y tu agente de WhatsApp funcionando.
               </p>
               <div className="mt-10">
-                <MagneticHoverButton href={WHATSAPP_LINK}>
+                <MagneticHoverButton href={WHATSAPP_LINK} dataCursor="Agendar">
                   Escríbenos por WhatsApp
                 </MagneticHoverButton>
               </div>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif, Playfair_Display, Geist_Mono } from "next/font/google";
+import { ArchitecturalGrid } from "@/components/site/ArchitecturalGrid";
+import { CustomCursor } from "@/components/site/CustomCursor";
 import { Scene3D } from "@/components/site/Scene3D";
 import { SmoothScroll } from "@/components/site/SmoothScroll";
 import "./globals.css";
@@ -52,6 +54,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full flex flex-col bg-[#080808] text-[#F5F5F5]">
         <Scene3D />
+        <ArchitecturalGrid />
+        <CustomCursor />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

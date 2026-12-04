@@ -12,6 +12,8 @@ type MagneticHoverButtonProps = {
   strength?: number;
   /** "dark": solid blue fill, primary CTA (default). "light": outline blue, secondary CTA. */
   variant?: "dark" | "light";
+  /** Label shown by the custom cursor while hovering this button. */
+  dataCursor?: string;
 };
 
 export function MagneticHoverButton({
@@ -21,6 +23,7 @@ export function MagneticHoverButton({
   className = "",
   strength = 0.35,
   variant = "dark",
+  dataCursor,
 }: MagneticHoverButtonProps) {
   const ref = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
   const x = useMotionValue(0);
@@ -77,6 +80,7 @@ export function MagneticHoverButton({
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
         style={{ x: springX, y: springY }}
+        data-cursor={dataCursor}
         className={`${base} ${palette} ${className}`}
       >
         {content}
@@ -91,6 +95,7 @@ export function MagneticHoverButton({
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{ x: springX, y: springY }}
+      data-cursor={dataCursor}
       className={`${base} ${palette} ${className}`}
     >
       {content}

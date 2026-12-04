@@ -399,7 +399,7 @@ function DemoSplit({ business }: { business: Business }) {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5" data-cursor="Probar en vivo">
       <div className="h-[420px] sm:h-[440px]">
         <WhatsAppPanel business={business} onBook={handleBook} booked={booked} onReset={handleReset} />
       </div>
@@ -469,7 +469,10 @@ function WebPreview() {
   }
 
   return (
-    <div className="relative mx-auto h-[500px] max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e16] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:h-[520px]">
+    <div
+      data-cursor="Explorar"
+      className="relative mx-auto h-[500px] max-w-3xl overflow-hidden rounded-2xl border border-white/10 bg-[#0d0e16] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:h-[520px]"
+    >
       <div className="flex items-center gap-2 border-b border-white/10 bg-[#0a0b12] px-4 py-2.5">
         <div className="flex gap-1.5">
           <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
