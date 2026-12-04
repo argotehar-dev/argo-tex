@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useTransform } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
+import { HeroLiveCard } from "@/components/site/HeroLiveCard";
 import { useLenis } from "@/components/site/SmoothScroll";
 import { useScrollEdgeProgress } from "@/components/site/useScrollEdgeProgress";
 import { WHATSAPP_LINK } from "@/components/site/whatsapp";
@@ -256,6 +257,8 @@ function StaticHero({ onSeeHowItWorks }: { onSeeHowItWorks: (e: React.MouseEvent
         <p className="font-[family-name:var(--font-mono)] text-[0.7rem] uppercase tracking-wide text-white/55">
           Te respondemos con una propuesta a medida en menos de 48 horas
         </p>
+
+        <HeroLiveCard reducedMotion />
       </div>
     </section>
   );
@@ -280,16 +283,17 @@ export function HeroTunnel() {
   });
 
   const dissolve = useTransform(stageProgress, [DISSOLVE_START, DISSOLVE_END], [0, 1]);
-  const textScale = useTransform(dissolve, [0, 1], [1, 0.92]);
-  const textBlur = useTransform(dissolve, (d) => `blur(${d * 4}px)`);
-  const textOpacity = useTransform(dissolve, [0, 1], [1, 0]);
+  const textScale = useTransform(dissolve, [0, 1], [1, 0.78]);
+  const textY = useTransform(dissolve, [0, 1], [0, -60]);
+  const textBlur = useTransform(dissolve, (d) => `blur(${d * 2}px)`);
+  const textOpacity = useTransform(dissolve, [0, 0.55, 1], [1, 0.6, 0]);
   const beamRotate = useTransform(stageProgress, [0, 1], [0, 48]);
   const beamScale = useTransform(stageProgress, [0, 1], [1, 2.4]);
   const beamFade = useTransform(stageProgress, [0, DISSOLVE_START, 1], [0.16, 0.16, 0]);
 
   function handleSeeHowItWorks(e: React.MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
-    const target = document.getElementById("plataforma");
+    const target = document.getElementById("sistema");
     if (!target) return;
     if (lenis) {
       lenis.scrollTo(target, { offset: -100 });
@@ -359,7 +363,7 @@ export function HeroTunnel() {
         />
 
         <motion.div
-          style={{ scale: textScale, filter: textBlur, opacity: textOpacity }}
+          style={{ scale: textScale, y: textY, filter: textBlur, opacity: textOpacity }}
           className="relative z-10 mx-auto flex max-w-5xl flex-col items-center gap-8 sm:gap-10"
         >
         <h1 className="flex flex-col items-center drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
@@ -428,6 +432,8 @@ export function HeroTunnel() {
           Te respondemos con una propuesta a medida en menos de 48 horas
         </p>
       </motion.div>
+
+      <HeroLiveCard morph={dissolve} />
       </motion.div>
     </section>
   );
