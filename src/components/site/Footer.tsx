@@ -88,6 +88,19 @@ export function Footer() {
         </div>
       </div>
 
+      <ul className="flex flex-col flex-wrap gap-x-10 gap-y-3 pt-8 text-sm text-white/55 sm:flex-row">
+        {[
+          "Sin contratos de permanencia",
+          "100% propiedad de tu número y datos",
+          "Soporte directo desde Colombia",
+        ].map((item) => (
+          <li key={item} className="flex items-center gap-2.5">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#6366ff]" />
+            {item}
+          </li>
+        ))}
+      </ul>
+
       <div className="flex flex-wrap items-center justify-between gap-4 pt-8 text-xs text-white/35">
         <span>© Argo-tex &middot; Automatización web + WhatsApp IA.</span>
         <Link href="/privacidad" className="underline underline-offset-2 hover:text-white">

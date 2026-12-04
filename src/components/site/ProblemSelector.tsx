@@ -3,6 +3,7 @@
 import { motion, useReducedMotion, useTransform } from "framer-motion";
 import { Calendar, Globe, MessageCircleOff } from "lucide-react";
 import { useRef, useSyncExternalStore } from "react";
+import { LiquidHeadline } from "@/components/site/LiquidHeadline";
 import { SpotlightOverlay, useSpotlight } from "@/components/site/Spotlight";
 import { useScrollEdgeProgress } from "@/components/site/useScrollEdgeProgress";
 
@@ -134,10 +135,10 @@ export function ProblemSelector() {
           <p className="mb-5 font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.2em] text-[#8b8dff]/70">
             02 · Problemas
           </p>
-          <h2 className="max-w-sm text-4xl leading-[1.08] text-white sm:text-5xl">
+          <LiquidHeadline className="max-w-sm text-4xl leading-[1.08] text-white sm:text-5xl">
             Empieza por{" "}
             <span className="font-[family-name:var(--font-serif)] italic font-normal">tu problema</span>
-          </h2>
+          </LiquidHeadline>
         </div>
 
         <div className="flex flex-col gap-6 lg:block lg:gap-0">

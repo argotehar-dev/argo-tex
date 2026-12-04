@@ -104,7 +104,7 @@ export default function Home() {
                 {[
                   "Sin contratos de permanencia",
                   "100% propiedad de tu número y datos",
-                  "Atención directa con el equipo técnico en Colombia",
+                  "Soporte directo desde Colombia",
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-2.5 text-sm text-white/55">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#6366ff]" />
