@@ -87,25 +87,32 @@ function SpiralSculpture({ spin }: { spin: boolean }) {
       <instancedMesh ref={instancedRef} args={[undefined, undefined, SLAT_COUNT]}>
         <boxGeometry args={SLAT_GEOMETRY_ARGS} />
         <meshStandardMaterial
-          color="#2e323f"
-          emissive="#1b2550"
-          emissiveIntensity={0.2}
-          metalness={0.8}
-          roughness={0.26}
+          color="#444a5c"
+          emissive="#24316b"
+          emissiveIntensity={0.32}
+          metalness={0.76}
+          roughness={0.32}
           transparent
-          opacity={0.6}
+          opacity={0.68}
         />
       </instancedMesh>
     </group>
   );
 }
 
+// Reads window.scrollY every render frame (rather than via a separate
+// "scroll" event listener) so the camera is driven by exactly the same
+// rAF cadence that Lenis uses to ease the native scroll position — this
+// keeps the rig moving in lockstep with Lenis instead of one frame behind.
 function CameraRig({ progressRef }: { progressRef: { current: number } }) {
   useFrame(({ camera }) => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progressRef.current = max > 0 ? window.scrollY / max : 0;
+
     const { pos, look } = sampleKeyframes(progressRef.current);
-    camera.position.x += (pos[0] - camera.position.x) * 0.055;
-    camera.position.y += (pos[1] - camera.position.y) * 0.055;
-    camera.position.z += (pos[2] - camera.position.z) * 0.055;
+    camera.position.x += (pos[0] - camera.position.x) * 0.1;
+    camera.position.y += (pos[1] - camera.position.y) * 0.1;
+    camera.position.z += (pos[2] - camera.position.z) * 0.1;
     camera.lookAt(look[0], look[1], look[2]);
   });
   return null;
@@ -121,20 +128,6 @@ export function Scene3D() {
   const progressRef = useRef(0);
   const prefersReducedMotion = useReducedMotion();
 
-  useEffect(() => {
-    function onScroll() {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      progressRef.current = max > 0 ? window.scrollY / max : 0;
-    }
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, []);
-
   return (
     <div className="fixed inset-0 z-0" aria-hidden="true">
       <Canvas
@@ -143,13 +136,16 @@ export function Scene3D() {
         gl={{ antialias: true, alpha: false }}
       >
         <color attach="background" args={["#080808"]} />
-        <hemisphereLight args={["#6b6f8a", "#050505", 0.28]} />
-        <ambientLight intensity={0.12} />
+        <hemisphereLight args={["#8186a8", "#0a0a10", 0.4]} />
+        <ambientLight intensity={0.22} />
         {/* Soft silver key from the left */}
         <directionalLight position={[-7, 1.5, 2]} intensity={6.5} color="#eef0f8" />
-        {/* Very tenue steel-blue rim from the right — muted, never saturated */}
-        <directionalLight position={[7, -1, -1.5]} intensity={1.1} color="#4b5370" />
-        <pointLight position={[0, 2, 5]} intensity={0.35} color="#5c6178" />
+        {/* Tenue steel-blue rim from the right — muted, never saturated */}
+        <directionalLight position={[7, -1, -1.5]} intensity={1.6} color="#54608c" />
+        {/* Frontal fill near the camera's usual vantage — keeps the ribbon
+            legibly lit against #080808 no matter which way it has spun to. */}
+        <directionalLight position={[0, 0.5, 8]} intensity={1.4} color="#9aa0c2" />
+        <pointLight position={[0, 2, 5]} intensity={0.45} color="#6a72a0" />
         <SpiralSculpture spin={!prefersReducedMotion} />
         <CameraRig progressRef={progressRef} />
       </Canvas>

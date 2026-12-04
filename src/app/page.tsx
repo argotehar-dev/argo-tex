@@ -2,6 +2,7 @@ import Link from "next/link";
 import { GradientText } from "@/components/originkit/GradientText";
 import { MagneticHoverButton } from "@/components/originkit/MagneticHoverButton";
 import { ContactForm } from "@/components/site/ContactForm";
+import { CurtainReveal } from "@/components/site/CurtainReveal";
 import { DemosShowcase } from "@/components/site/DemosShowcase";
 import { Faq } from "@/components/site/Faq";
 import { Footer } from "@/components/site/Footer";
@@ -21,12 +22,15 @@ export default function Home() {
       {/* 1. Hero */}
       <HeroTunnel />
 
-      {/* 2. Sistema y Manifiesto — framed, shrinks into view as the 3D camera shifts right */}
-      <ViewportFrame>
-        <section id="sistema" className="bg-[#080808]/80 px-6 py-20 sm:px-12 sm:py-28">
-          <SistemaManifiesto />
-        </section>
-      </ViewportFrame>
+      {/* 2. Sistema y Manifiesto — rises over the Hero's tail like a curtain,
+          then frames and shrinks into view as the 3D camera shifts right */}
+      <CurtainReveal>
+        <ViewportFrame>
+          <section id="sistema" className="bg-[#080808]/80 px-6 py-20 sm:px-12 sm:py-28">
+            <SistemaManifiesto />
+          </section>
+        </ViewportFrame>
+      </CurtainReveal>
 
       {/* 3. Empieza por tu problema — glass cards over the 3D sculpture */}
       <section id="problemas" className="px-6 py-20 sm:px-12 sm:py-28">

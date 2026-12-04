@@ -280,7 +280,7 @@ export function HeroTunnel() {
 
   const dissolve = useTransform(stageProgress, [DISSOLVE_START, DISSOLVE_END], [0, 1]);
   const textScale = useTransform(dissolve, [0, 1], [1, 0.92]);
-  const textBlur = useTransform(dissolve, (d) => `blur(${d * 16}px)`);
+  const textBlur = useTransform(dissolve, (d) => `blur(${d * 4}px)`);
   const textOpacity = useTransform(dissolve, [0, 1], [1, 0]);
   const beamRotate = useTransform(stageProgress, [0, 1], [0, 48]);
   const beamScale = useTransform(stageProgress, [0, 1], [1, 2.4]);
