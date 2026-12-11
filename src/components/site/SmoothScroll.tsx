@@ -1,7 +1,12 @@
 "use client";
 
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 const LenisContext = createContext<Lenis | null>(null);
 
@@ -11,36 +16,39 @@ export function useLenis() {
 }
 
 /**
- * Boots one Lenis instance for the whole page and drives it from a single
- * rAF loop. Mount once near the root; children (Nav, Hero CTAs) read the
- * instance via `useLenis()` to call `lenis.scrollTo(...)`.
+ * One Lenis instance for the whole page, driven by GSAP's ticker so Lenis and
+ * ScrollTrigger always read the same scroll position (the canonical pairing:
+ * lenis -> ScrollTrigger.update, gsap.ticker -> lenis.raf).
  */
 export function SmoothScroll({ children }: { children: React.ReactNode }) {
   const [lenis, setLenis] = useState<Lenis | null>(null);
-  const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const instance = new Lenis({
-      lerp: 0.08,
-      smoothWheel: true,
-    });
-    lenisRef.current = instance;
-    const timer = window.setTimeout(() => setLenis(instance), 0);
+    // Late layout shifts (fonts, images) move pin start/end points: refresh once settled.
+    const refresh = () => ScrollTrigger.refresh();
+    document.fonts?.ready.then(refresh);
+    window.addEventListener("load", refresh);
 
-    let raf = 0;
-    function loop(time: number) {
-      instance.raf(time);
-      raf = requestAnimationFrame(loop);
+    if (reduced) {
+      return () => window.removeEventListener("load", refresh);
     }
-    raf = requestAnimationFrame(loop);
+
+    const instance = new Lenis({ lerp: 0.09, smoothWheel: true });
+    instance.on("scroll", ScrollTrigger.update);
+
+    const tick = (time: number) => instance.raf(time * 1000);
+    gsap.ticker.add(tick);
+    gsap.ticker.lagSmoothing(0);
+
+    const timer = window.setTimeout(() => setLenis(instance), 0);
 
     return () => {
       window.clearTimeout(timer);
-      cancelAnimationFrame(raf);
+      window.removeEventListener("load", refresh);
+      gsap.ticker.remove(tick);
       instance.destroy();
-      lenisRef.current = null;
       setLenis(null);
     };
   }, []);

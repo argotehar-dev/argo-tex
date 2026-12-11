@@ -2,4 +2,9 @@ const WHATSAPP_NUMBER = "573022611487";
 const WHATSAPP_MESSAGE =
   "Hola, vengo de la web de Argo-tex y quiero automatizar la atención y agenda de mi negocio.";
 
-export const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+/** wa.me link with a custom prefilled message. */
+export function whatsappLink(message: string) {
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+export const WHATSAPP_LINK = whatsappLink(WHATSAPP_MESSAGE);

@@ -4,27 +4,37 @@ html {
   scroll-padding-top: 120px;
 }
 
+/* Lenis owns smooth scrolling; keep native behaviour from fighting it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
 :root {
   --background: #080808;
-  --foreground: #f5f5f5;
-  --blue: #3d3dff;
-  --blue-bright: #6366ff;
-  --blue-dim: #3d3dff33;
-  --surface: #0d0e16;
-  --surface-2: #131420;
-  --line: #f5f5f514;
-  --frame: #121212;
+  --foreground: #f3eee4;
+  --ivory: #f3eee4;
+  --gold: #c9a66b;
+  --gold-soft: #e4cfa6;
+  --gold-deep: #8f7242;
+  --line: rgba(243, 238, 228, 0.12);
+  --surface: #0f0e0c;
+  --surface-2: #151310;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-blue: var(--blue);
+  --color-ivory: var(--ivory);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
   --font-sans: var(--font-sans);
   --font-serif: var(--font-serif);
-  --font-instrument-serif: var(--font-instrument-serif);
   --font-mono: var(--font-mono);
 }
 
@@ -35,8 +45,13 @@ body {
 }
 
 ::selection {
-  background: var(--blue-bright);
-  color: #f3f4fb;
+  background: var(--gold);
+  color: #14110c;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -50,12 +65,33 @@ body {
   }
 }
 
-/* Container-query scaling unit for mockup panels */
-.bento-card {
-  container-type: inline-size;
+/* Serif italic accent used for the "luxury" word contrast. */
+.accent-serif {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--gold-soft);
 }
 
-/* Hides the native scrollbar while keeping the element scrollable (e.g. the hero chat feed). */
+/* Word mask for headline reveals (overflow clips the rising word). */
+.mask-word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.mask-word > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---- Phone scene: default (no-JS / reduced motion) shows the final state. ---- */
+.phone-screen:not(:last-child) {
+  opacity: 0;
+}
+
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;

@@ -6,11 +6,10 @@ import { useLenis } from "./SmoothScroll";
 import { WHATSAPP_LINK } from "./whatsapp";
 
 const LINKS = [
-  { label: "Sistema", href: "#sistema" },
-  { label: "Problemas", href: "#problemas" },
-  { label: "Demos", href: "#proyectos" },
-  { label: "Proceso", href: "#proceso" },
-  { label: "Preguntas", href: "#preguntas" },
+  { label: "Cómo funciona", href: "#como-funciona" },
+  { label: "Demo", href: "#demos" },
+  { label: "Ecosistema", href: "#ecosistema" },
+  { label: "Garantías", href: "#cierre" },
 ];
 
 export function Nav() {
@@ -72,7 +71,7 @@ export function Nav() {
   return (
     <header className="sticky top-4 z-50 px-4">
       <div ref={wrapperRef} className="mx-auto max-w-[860px]">
-        <div className="flex items-center justify-between gap-4 rounded-full border border-white/10 bg-[#0d0e16]/80 px-3 py-2.5 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:px-5">
+        <div className="flex items-center justify-between gap-4 rounded-full border border-white/10 bg-[#0d0c0a]/80 px-3 py-2.5 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:px-5">
           <a
             href="#top"
             onClick={(e) => {
@@ -81,7 +80,7 @@ export function Nav() {
             }}
             className="flex items-center gap-2 pl-2 font-semibold tracking-tight text-white"
           >
-            <span className="h-2 w-2 rounded-full bg-[#6366ff] shadow-[0_0_12px_2px_rgba(99,102,255,0.7)]" />
+            <span className="h-2 w-2 rounded-full bg-[#c9a66b] shadow-[0_0_12px_2px_rgba(201,166,107,0.7)]" />
             Argo-tex
           </a>
           <nav className="hidden items-center gap-1 lg:flex">
@@ -93,7 +92,7 @@ export function Nav() {
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
                   className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-300 ${
-                    isActive ? "bg-white text-[#0a0a12]" : "text-white/70 hover:text-white"
+                    isActive ? "bg-white text-[#14110c]" : "text-white/70 hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -106,7 +105,7 @@ export function Nav() {
               href={WHATSAPP_LINK}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden shrink-0 rounded-full bg-[#3d3dff] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#6366ff] lg:inline-block"
+              className="hidden shrink-0 rounded-full bg-[#c9a66b] px-5 py-2.5 text-sm font-semibold text-[#14110c] transition-colors hover:bg-[#e4cfa6] lg:inline-block"
             >
               Hablar por WhatsApp
             </a>
@@ -123,7 +122,7 @@ export function Nav() {
         </div>
 
         {menuOpen && (
-          <div className="mt-2 overflow-hidden rounded-3xl border border-white/10 bg-[#0d0e16]/95 p-3 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:hidden">
+          <div className="mt-2 overflow-hidden rounded-3xl border border-white/10 bg-[#0d0c0a]/95 p-3 shadow-[0_8px_32px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl lg:hidden">
             <nav className="flex flex-col gap-1">
               {LINKS.map((link) => {
                 const isActive = active === link.href;
@@ -136,7 +135,7 @@ export function Nav() {
                       handleNavClick(e, link.href);
                     }}
                     className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
-                      isActive ? "bg-white text-[#0a0a12]" : "text-white/70 hover:bg-white/5 hover:text-white"
+                      isActive ? "bg-white text-[#14110c]" : "text-white/70 hover:bg-white/5 hover:text-white"
                     }`}
                   >
                     {link.label}
@@ -149,7 +148,7 @@ export function Nav() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 block rounded-xl bg-[#3d3dff] px-4 py-3 text-center text-sm font-semibold text-white transition-colors hover:bg-[#6366ff]"
+              className="mt-2 block rounded-xl bg-[#c9a66b] px-4 py-3 text-center text-sm font-semibold text-[#14110c] transition-colors hover:bg-[#e4cfa6]"
             >
               Hablar por WhatsApp
             </a>

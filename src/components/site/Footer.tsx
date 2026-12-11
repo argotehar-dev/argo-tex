@@ -6,13 +6,13 @@ const INSTAGRAM_LINK = "https://instagram.com/argotex";
 
 const NAV_LINKS = [
   { label: "Inicio", href: "#top" },
-  { label: "Sistema", href: "#sistema" },
-  { label: "Demos", href: "#proyectos" },
+  { label: "Cómo funciona", href: "#como-funciona" },
+  { label: "Demo", href: "#demos" },
 ];
 
 const USEFUL_LINKS = [
-  { label: "Proceso", href: "#proceso" },
-  { label: "Preguntas", href: "#preguntas" },
+  { label: "Ecosistema", href: "#ecosistema" },
+  { label: "Diagnóstico", href: "#cierre" },
   { label: "Privacidad", href: "/privacidad" },
 ];
 
@@ -22,7 +22,7 @@ export function Footer() {
       <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-16 sm:grid-cols-[1.3fr_0.8fr_0.8fr_1fr]">
         <div>
           <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight text-white">
-            <span className="h-2 w-2 rounded-full bg-[#6366ff] shadow-[0_0_12px_2px_rgba(99,102,255,0.7)]" />
+            <span className="h-2 w-2 rounded-full bg-[#c9a66b] shadow-[0_0_12px_2px_rgba(201,166,107,0.7)]" />
             Argo-tex
           </a>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/50">
@@ -88,18 +88,6 @@ export function Footer() {
         </div>
       </div>
 
-      <ul className="flex flex-col flex-wrap gap-x-10 gap-y-3 pt-8 text-sm text-white/55 sm:flex-row">
-        {[
-          "Sin contratos de permanencia",
-          "100% propiedad de tu número y datos",
-          "Soporte directo desde Colombia",
-        ].map((item) => (
-          <li key={item} className="flex items-center gap-2.5">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#6366ff]" />
-            {item}
-          </li>
-        ))}
-      </ul>
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-8 text-xs text-white/35">
         <span>© Argo-tex &middot; Automatización web + WhatsApp IA.</span>
