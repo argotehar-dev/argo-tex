@@ -34,7 +34,8 @@ function buildPath(w: number, h: number, desktop: boolean) {
       ? ` C ${x1} ${mid}, ${x2} ${mid}, ${x2} ${y2}`
       : ` C ${x1 + bulge} ${y1 + (y2 - y1) * 0.3}, ${x2 + bulge} ${y2 - (y2 - y1) * 0.3}, ${x2} ${y2}`;
   }
-  d += ` C ${xs[3]} ${ys[3] + (h - ys[3]) * 0.5}, ${xs[3]} ${ys[3] + (h - ys[3]) * 0.5}, ${xs[3]} ${h}`;
+  // Tail below the 4th node: it exists only to dissolve into the background.
+  d += ` C ${xs[3]} ${(ys[3] + h) / 2}, ${xs[3]} ${(ys[3] + h) / 2}, ${xs[3]} ${h}`;
   return d;
 }
 
@@ -45,7 +46,8 @@ export function Ecosystem() {
   const svg = useRef<SVGSVGElement>(null);
   const base = useRef<SVGPathElement>(null);
   const draw = useRef<SVGPathElement>(null);
-  const dot = useRef<HTMLSpanElement>(null);
+  const fadeDraw = useRef<SVGLinearGradientElement>(null);
+  const fadeBase = useRef<SVGLinearGradientElement>(null);
 
   useEffect(() => {
     const el = root.current;
@@ -53,8 +55,9 @@ export function Ecosystem() {
     const s = svg.current;
     const baseP = base.current;
     const drawP = draw.current;
-    const dotEl = dot.current;
-    if (!el || !w || !s || !baseP || !drawP || !dotEl) return;
+    const gDraw = fadeDraw.current;
+    const gBase = fadeBase.current;
+    if (!el || !w || !s || !baseP || !drawP || !gDraw || !gBase) return;
 
     const mm = gsap.matchMedia();
     mm.add(
@@ -77,6 +80,13 @@ export function Ecosystem() {
           drawP.setAttribute("d", d);
           len = drawP.getTotalLength();
           drawP.style.strokeDasharray = `${len}`;
+
+          // The stroke fades in from the top and, past the 4th node, down to fully
+          // transparent, so it never ends on a hard edge against the next section.
+          [gDraw, gBase].forEach((g) => {
+            g.setAttribute("y1", "0");
+            g.setAttribute("y2", `${height}`);
+          });
 
           // Where along the path each node sits (nearest sampled point).
           const xs = desktop ? NODE_X_DESKTOP : NODE_X_MOBILE;
@@ -103,7 +113,6 @@ export function Ecosystem() {
 
         if (!motion) {
           drawP.style.strokeDashoffset = "0";
-          dotEl.style.display = "none";
           return;
         }
 
@@ -113,8 +122,6 @@ export function Ecosystem() {
 
         const render = (p: number) => {
           drawP.style.strokeDashoffset = `${len * (1 - p)}`;
-          const pt = drawP.getPointAtLength(len * p);
-          gsap.set(dotEl, { x: pt.x, y: pt.y, opacity: p > 0.002 && p < 0.998 ? 1 : 0 });
           fracs.forEach((f, i) => {
             const on = p >= f - 0.005;
             if (on === active[i]) return;
@@ -169,22 +176,30 @@ export function Ecosystem() {
             className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
             fill="none"
           >
-            <path ref={base} stroke="#f3eee4" strokeOpacity="0.1" strokeWidth="1" />
+            <defs>
+              {/* userSpaceOnUse so the fade follows the page, not each path's bounding box */}
+              <linearGradient ref={fadeDraw} id="eco-fade-draw" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="#c9a66b" stopOpacity="0" />
+                <stop offset="0.08" stopColor="#c9a66b" stopOpacity="1" />
+                <stop offset="0.875" stopColor="#c9a66b" stopOpacity="1" />
+                <stop offset="1" stopColor="#c9a66b" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient ref={fadeBase} id="eco-fade-base" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0" stopColor="#f3eee4" stopOpacity="0" />
+                <stop offset="0.08" stopColor="#f3eee4" stopOpacity="0.1" />
+                <stop offset="0.875" stopColor="#f3eee4" stopOpacity="0.1" />
+                <stop offset="1" stopColor="#f3eee4" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+            <path ref={base} stroke="url(#eco-fade-base)" strokeWidth="1" />
             <path
               ref={draw}
-              stroke="#c9a66b"
+              stroke="url(#eco-fade-draw)"
               strokeWidth="2"
               strokeLinecap="round"
               style={{ filter: "drop-shadow(0 0 8px rgba(201,166,107,0.55))" }}
             />
           </svg>
-
-          {/* the light that travels the line */}
-          <span
-            ref={dot}
-            aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 -ml-[7px] -mt-[7px] h-[14px] w-[14px] rounded-full bg-[#f3eee4] opacity-0 shadow-[0_0_24px_8px_rgba(228,207,166,0.7)]"
-          />
 
           {PILLARS.map((p, i) => (
             <div key={p.key}>

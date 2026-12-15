@@ -3,10 +3,8 @@
  * not inside the sections.
  */
 
-// Public URL of the Aura Dental Studio demo. Set NEXT_PUBLIC_AURA_DEMO_URL in
-// .env.local once the demo is deployed. While empty, the CTA falls back to a
-// WhatsApp message asking for the live demo (never a dead link).
-export const AURA_LIVE_URL = process.env.NEXT_PUBLIC_AURA_DEMO_URL ?? "";
+// Official published URL of the Aura Dental Studio demo.
+export const AURA_LIVE_URL = "https://aura-dental-demo-beta.vercel.app";
 
 // What the demo flow is designed to do. These are properties of the system,
 // not customer results: real conversion figures should only be added here once

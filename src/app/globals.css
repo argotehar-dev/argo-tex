@@ -99,3 +99,46 @@ body {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+/* ---- Aura mock (Portfolio): rotating hero word, same cadence as the live demo ---- */
+.aura-rotate {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: top;
+}
+.aura-rotate > span {
+  grid-row: 1;
+  grid-column: 1;
+  white-space: nowrap;
+  animation: auraRotateWord 8.4s infinite;
+}
+@keyframes auraRotateWord {
+  0%,
+  27.976% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  33.333% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  33.343%,
+  94.643% {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aura-rotate > span {
+    animation: none !important;
+    opacity: 0;
+    transform: none !important;
+  }
+  .aura-rotate > span:first-child {
+    opacity: 1 !important;
+  }
+}

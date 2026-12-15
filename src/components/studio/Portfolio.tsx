@@ -2,20 +2,18 @@
 
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, MapPin } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { WhatsAppIcon } from "@/components/site/icons";
-import { whatsappLink } from "@/components/site/whatsapp";
 import { AURA_LIVE_URL, AURA_METRICS } from "@/components/studio/data";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const PAGE_W = 1200; // the mock site is designed at this width, then scaled to fit
-const PAGE_H = 2380;
+const PAGE_H = 2600;
 
-const LIVE_HREF =
-  AURA_LIVE_URL || whatsappLink("Hola, quiero ver la demo en vivo de Aura Dental Studio.");
-const LIVE_IS_EXTERNAL_DEMO = AURA_LIVE_URL !== "";
+// Hero photo of the published demo (Unsplash, hot-linked as the demo itself does).
+const AURA_HERO = "https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=1800&q=80";
 
 /** Scene 3. Aura Dental Studio: the site scrolls inside the frame as the page scrolls. */
 export function Portfolio() {
@@ -119,8 +117,13 @@ export function Portfolio() {
     };
   }, []);
 
+  // The pinned phone stage lifts away as it unpins; this section rises into the space it leaves.
   return (
-    <section id="demos" ref={root} className="relative isolate px-6 py-28 sm:px-12 sm:py-40">
+    <section
+      id="demos"
+      ref={root}
+      className="relative isolate overflow-x-clip px-6 pb-28 pt-12 motion-safe:-mt-[24svh] sm:px-12 sm:pb-40 sm:pt-16 motion-safe:lg:-mt-[28svh]"
+    >
       <div className="mx-auto max-w-[1300px]">
         <div data-head className="grid items-end gap-8 lg:grid-cols-[1.4fr_1fr]">
           <h2 className="text-[clamp(2.2rem,5.4vw,5rem)] font-medium leading-[0.98] tracking-[-0.035em]">
@@ -145,10 +148,19 @@ export function Portfolio() {
                 <span className="h-2.5 w-2.5 rounded-full bg-[#f3eee4]/20" />
                 <span className="h-2.5 w-2.5 rounded-full bg-[#f3eee4]/20" />
               </div>
-              <div className="mx-auto flex w-full max-w-sm items-center justify-center rounded-full bg-[#f3eee4]/[0.07] px-4 py-1.5 font-[family-name:var(--font-mono)] text-[0.7rem] text-[#f3eee4]/55">
-                auradental.studio
+              <div className="mx-auto flex w-full min-w-0 max-w-sm items-center justify-center truncate rounded-full bg-[#f3eee4]/[0.07] px-4 py-1.5 font-[family-name:var(--font-mono)] text-[0.7rem] text-[#f3eee4]/55">
+                {AURA_LIVE_URL.replace("https://", "")}
               </div>
-              <div className="w-10" aria-hidden="true" />
+              <a
+                href={AURA_LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Abrir la demo de Aura Dental Studio en una pestaña nueva"
+                className="flex h-7 shrink-0 items-center gap-1 rounded-full bg-[#c9a66b] px-3 text-[0.68rem] font-semibold text-[#14110c] transition-colors hover:bg-[#e4cfa6]"
+              >
+                <span className="hidden sm:inline">Abrir</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
 
             <div ref={viewport} className="relative aspect-[4/5] w-full overflow-hidden sm:aspect-[16/10]">
@@ -157,6 +169,20 @@ export function Portfolio() {
                   <AuraSite />
                 </div>
               </div>
+
+              {/* The whole preview opens the live site */}
+              <a
+                href={AURA_LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="Explorar web"
+                className="group absolute inset-0 flex items-end justify-start p-3 sm:p-5"
+              >
+                <span className="flex items-center gap-2 rounded-full bg-[#c9a66b] px-4 py-2.5 text-xs font-semibold text-[#14110c] shadow-xl transition-colors group-hover:bg-[#e4cfa6]">
+                  Explorar web
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+              </a>
 
               {/* Floating WhatsApp button, fixed inside the viewport like on the real site */}
               <div className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-2 sm:bottom-5 sm:right-5">
@@ -195,14 +221,14 @@ export function Portfolio() {
           </div>
 
           <a
-            href={LIVE_HREF}
+            href={AURA_LIVE_URL}
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="Probar"
             className="group inline-flex items-center justify-between gap-6 rounded-full bg-[#c9a66b] py-2 pl-8 pr-2 text-[#14110c] transition-shadow duration-500 hover:shadow-[0_0_50px_8px_rgba(201,166,107,0.35)]"
           >
             <span className="text-base font-semibold">
-              {LIVE_IS_EXTERNAL_DEMO ? "Probar Aura Dental Studio en vivo" : "Pedir acceso a la demo en vivo"}
+              Ver demo en vivo
             </span>
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#14110c] text-[#e4cfa6] transition-transform duration-500 group-hover:rotate-45">
               <ArrowUpRight className="h-5 w-5" />
@@ -215,93 +241,203 @@ export function Portfolio() {
 }
 
 /* -------------------------------------------------------------------------- */
-/*  The mock site (illustrative, built in CSS: no patient photos)             */
+/*  The mock site: a faithful, CSS-built replica of the final Aura demo        */
 /* -------------------------------------------------------------------------- */
+
+const AURA_BLUE = "#1d4ed8";
+const AURA_CELESTE = "#93c5fd";
 
 function AuraSite() {
   const serif = "font-[family-name:var(--font-serif)]";
   return (
     <div className="bg-[#0b1120] text-white" style={{ height: PAGE_H }}>
       {/* hero */}
-      <div className="relative overflow-hidden" style={{ height: 860 }}>
+      <div className="relative overflow-hidden" style={{ height: 800 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={AURA_HERO}
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
         <div
           aria-hidden="true"
-          className="absolute -right-40 -top-40 h-[900px] w-[900px] rounded-full"
-          style={{ background: "radial-gradient(closest-side, rgba(59,130,246,0.55), rgba(29,78,216,0.12) 60%, transparent 75%)" }}
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(100deg, rgba(11,17,32,.95) 0%, rgba(11,17,32,.84) 32%, rgba(11,17,32,.34) 58%, rgba(11,17,32,.08) 76%)",
+          }}
         />
-        <svg aria-hidden="true" viewBox="0 0 600 600" className="absolute right-10 top-24 h-[640px] w-[640px] opacity-80">
-          <circle cx="300" cy="300" r="260" fill="none" stroke="#93c5fd" strokeOpacity="0.25" />
-          <circle cx="300" cy="300" r="190" fill="none" stroke="#93c5fd" strokeOpacity="0.35" />
-          <path d="M150 300c40 120 260 120 300 0" fill="none" stroke="#93c5fd" strokeWidth="3" strokeLinecap="round" />
-          <circle cx="300" cy="220" r="8" fill="#93c5fd" />
-        </svg>
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-[220px]"
+          style={{ background: "linear-gradient(0deg, #0b1120 0%, rgba(11,17,32,0) 100%)" }}
+        />
 
-        <header className="relative flex items-center justify-between px-24 pt-14 text-[22px]">
-          <span className={`${serif} text-[40px]`}>Aura</span>
-          <nav className="flex gap-12 text-white/70">
-            <span>Tratamientos</span>
-            <span>Clínica</span>
-            <span>Resultados</span>
-            <span>Contacto</span>
-          </nav>
-          <span className="rounded-full bg-white px-8 py-3 font-semibold text-[#0b1120]">Agendar</span>
+        {/* nav pill */}
+        <header className="absolute inset-x-0 top-0 flex justify-center px-10 pt-10">
+          <div className="flex h-[72px] w-full max-w-[1044px] items-center justify-between rounded-full border-[1.5px] border-white/40 bg-[#0b1120]/55 pl-6 pr-3 text-[17px] whitespace-nowrap backdrop-blur-xl">
+            <div className="flex items-center gap-3 text-[20px] font-semibold">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/demos/aura-logo.png" alt="" className="h-10 w-10 rounded-full bg-white object-cover" />
+              Aura Dental Studio
+            </div>
+            <nav className="ml-8 flex gap-6 font-medium">
+              <span>Tecnología</span>
+              <span>Resultados</span>
+              <span>Servicios</span>
+              <span>La doctora</span>
+              <span>Preguntas</span>
+            </nav>
+            <span className="ml-auto mr-3 flex h-11 w-11 items-center justify-center rounded-full bg-white/15 font-medium">
+              Ig
+            </span>
+            <span className="rounded-full px-5 py-3 font-medium text-white" style={{ background: AURA_BLUE }}>
+              Agenda tu cita
+            </span>
+          </div>
         </header>
 
-        <div className="relative px-24 pt-40">
-          <p className="text-[20px] uppercase tracking-[0.3em] text-[#93c5fd]">Odontología integral · El Poblado</p>
-          <h3 className={`${serif} mt-8 max-w-[760px] text-[128px] leading-[0.92]`}>
-            Una sonrisa que <span className="italic text-[#93c5fd]">se siente tuya.</span>
+        {/* headline */}
+        <div className="relative px-24 pt-[210px]" style={{ maxWidth: 780 }}>
+          <h3 className="text-[76px] font-bold leading-[1.08] tracking-[-0.03em]">
+            Diseña tu sonrisa{" "}
+            <span className="aura-rotate italic" aria-hidden="true" style={{ color: AURA_CELESTE }}>
+              <span className={serif} style={{ animationDelay: "0s" }}>sin salir</span>
+              <span className={serif} style={{ animationDelay: "-5.6s" }}>sin moverte</span>
+              <span className={serif} style={{ animationDelay: "-2.8s" }}>sin alejarte</span>
+            </span>
+            <br />
+            de El Poblado.
           </h3>
-          <div className="mt-14 flex items-center gap-6 text-[24px]">
-            <span className="rounded-full bg-[#1d4ed8] px-12 py-5 font-semibold">Agendar valoración</span>
-            <span className="text-white/70">Ver tratamientos →</span>
+          <p className="mt-8 max-w-[560px] text-[22px] font-medium leading-[1.55] text-white/80">
+            Diagnóstico digital, equipo propio y un trato cercano para cuidar tu sonrisa aquí mismo en El Poblado,
+            Medellín.
+          </p>
+          <div className="mt-10 flex">
+            <span
+              className="inline-flex items-center gap-5 rounded-full py-2 pl-8 pr-2 text-[22px] font-medium"
+              style={{ background: AURA_BLUE }}
+            >
+              Agenda por WhatsApp
+              <span
+                className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-[28px]"
+                style={{ color: AURA_BLUE }}
+              >
+                →
+              </span>
+            </span>
           </div>
+          <div className="mt-14 flex max-w-[400px] items-center gap-4 rounded-[18px] bg-white/95 py-3 pl-3 pr-5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/demos/aura-valoracion.jpg" alt="" className="h-[52px] w-[52px] rounded-[14px] object-cover" />
+            <div className="text-[#0b1120]">
+              <p className="text-[16px] font-bold leading-tight">Valoración digital</p>
+              <p className="text-[15px] leading-tight text-[#475569]">en El Poblado</p>
+            </div>
+          </div>
+        </div>
+
+        {/* doctor badge */}
+        <div className="absolute bottom-[68px] right-14 flex items-center gap-4 rounded-full border border-white/60 bg-white/90 py-2.5 pl-2.5 pr-5 text-[#0b1120] shadow-[0_14px_34px_rgba(0,0,0,0.3)] backdrop-blur-xl">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/demos/aura-doctora.jpg" alt="" className="h-[60px] w-[60px] rounded-full object-cover object-top" />
+          <div>
+            <p className="text-[17px] font-bold leading-tight">Dra. Valeria Mendoza</p>
+            <p className="text-[13px] font-semibold leading-tight" style={{ color: AURA_BLUE }}>
+              Odontología Integral
+            </p>
+            <span
+              className="mt-1 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[13px] font-semibold"
+              style={{ color: AURA_BLUE, background: "rgba(29,78,216,.1)" }}
+            >
+              <MapPin className="h-3.5 w-3.5" /> El Poblado, Medellín
+            </span>
+          </div>
+          <span
+            className="ml-1 flex h-11 w-11 items-center justify-center rounded-full text-[20px] text-white"
+            style={{ background: AURA_BLUE }}
+          >
+            →
+          </span>
         </div>
       </div>
 
-      {/* treatments */}
-      <div className="bg-[#f4f6fb] px-24 py-28 text-[#0b1120]" style={{ height: 760 }}>
-        <p className="text-[20px] uppercase tracking-[0.3em] text-[#1d4ed8]">Tratamientos</p>
-        <h3 className={`${serif} mt-6 text-[84px] leading-none`}>Cuidado con criterio.</h3>
-        <div className="mt-16 grid grid-cols-4 gap-6">
+      {/* technology */}
+      <div
+        className="px-24 py-24"
+        style={{ height: 440, background: "linear-gradient(165deg,#0B1120 0%,#111c3a 55%,#0B1120 100%)" }}
+      >
+        <p className="text-[18px] uppercase tracking-[0.3em]" style={{ color: AURA_CELESTE }}>
+          Aura Dental Studio · El Poblado
+        </p>
+        <h3 className={`${serif} mt-6 text-[76px] leading-none`}>
+          Tecnología que cuida <span className="italic" style={{ color: AURA_CELESTE }}>tu sonrisa</span>
+        </h3>
+        <div className="mt-14 grid grid-cols-4 gap-6 text-[19px] text-white/65">
           {[
-            ["Diseño de sonrisa", "Planificado en digital antes de tocar un diente."],
-            ["Ortodoncia", "Alineación con seguimiento y controles claros."],
-            ["Limpieza profesional", "Prevención que se siente cómoda."],
-            ["Valoración integral", "Un plan honesto, sin presión."],
+            ["01", "Diagnóstico digital 3D"],
+            ["02", "Protocolos sin dolor"],
+            ["03", "Resultados naturales"],
+            ["04", "Equipos propios"],
+          ].map(([n, t]) => (
+            <div key={n} className="border-t border-white/20 pt-5">
+              <p className="text-[15px] tracking-[0.2em]" style={{ color: AURA_CELESTE }}>{n}</p>
+              <p className="mt-3 text-[26px] font-semibold leading-tight text-white">{t}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* services */}
+      <div className="bg-[#f4f6fb] px-24 py-24 text-[#0b1120]" style={{ height: 700 }}>
+        <p className="text-[18px] uppercase tracking-[0.3em]" style={{ color: AURA_BLUE }}>Tratamientos</p>
+        <h3 className={`${serif} mt-6 text-[76px] leading-none`}>Cuidado con criterio.</h3>
+        <div className="mt-14 grid grid-cols-4 gap-6">
+          {[
+            ["Odontología General", "Cuidado preventivo diario para mantener tus dientes y encías sanos."],
+            ["Diseño de Sonrisa", "Armonizamos forma, color y proporción con estética natural."],
+            ["Rehabilitación e Implantes", "Recuperamos piezas dentales con precisión y comodidad total."],
+            ["Ortodoncia Invisible", "Alineamos tu sonrisa y mordida sin brackets metálicos visibles."],
           ].map(([t, d]) => (
-            <div key={t} className="flex h-[360px] flex-col justify-between rounded-[28px] bg-white p-9 shadow-[0_20px_50px_-30px_rgba(11,17,32,0.4)]">
-              <span className="h-1.5 w-16 rounded-full bg-[#1d4ed8]" />
+            <div
+              key={t}
+              className="flex h-[360px] flex-col justify-between rounded-[28px] bg-white p-9 shadow-[0_20px_50px_-30px_rgba(11,17,32,0.4)]"
+            >
+              <span className="h-1.5 w-16 rounded-full" style={{ background: AURA_BLUE }} />
               <div>
-                <p className="text-[30px] font-semibold leading-tight">{t}</p>
-                <p className="mt-4 text-[20px] leading-snug text-[#0b1120]/60">{d}</p>
+                <p className="text-[28px] font-semibold leading-tight">{t}</p>
+                <p className="mt-4 text-[19px] leading-snug text-[#0b1120]/60">{d}</p>
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* agenda */}
-      <div className="grid grid-cols-2 items-center gap-20 px-24" style={{ height: 520 }}>
+      {/* doctor */}
+      <div className="grid grid-cols-[380px_1fr] items-center gap-20 px-24" style={{ height: 520 }}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/images/demos/aura-doctora.jpg" alt="" className="h-[400px] w-[380px] rounded-[28px] object-cover object-top" />
         <div>
-          <h3 className={`${serif} text-[80px] leading-[0.98]`}>
-            Tu cita, en <span className="italic text-[#93c5fd]">30 segundos.</span>
+          <h3 className={`${serif} text-[64px] leading-[1.05]`}>
+            Conoce a la <span className="italic" style={{ color: AURA_CELESTE }}>Dra. Valeria Mendoza</span> en El
+            Poblado
           </h3>
-          <p className="mt-8 text-[24px] leading-relaxed text-white/65">
-            Escríbenos por WhatsApp. Elige tu horario y recibe la confirmación al instante.
+          <p className="mt-8 max-w-[600px] text-[22px] leading-relaxed text-white/65">
+            Cada paso se explica antes de hacerlo, a tu ritmo, para que el miedo al odontólogo no decida por ti.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-[22px]">
-          <div className="max-w-[420px] self-end rounded-[24px] bg-[#005c4b] px-7 py-5">Quiero una valoración esta semana</div>
-          <div className="max-w-[460px] rounded-[24px] bg-[#1f2c34] px-7 py-5">Mañana 10:00 a. m. o 3:30 p. m. ¿Cuál prefieres?</div>
-          <div className="max-w-[420px] self-end rounded-[24px] bg-[#005c4b] px-7 py-5">10:00 a. m.</div>
+          <span
+            className="mt-8 inline-flex rounded-full px-9 py-4 text-[20px] font-semibold text-white"
+            style={{ background: AURA_BLUE }}
+          >
+            Agenda tu cita
+          </span>
         </div>
       </div>
 
       {/* footer */}
-      <div className="border-t border-white/10 px-24 py-20 text-[22px] text-white/55" style={{ height: 240 }}>
-        <p className={`${serif} text-[44px] text-white`}>Aura Dental Studio</p>
-        <p className="mt-4">El Poblado, Medellín · Lunes a sábado</p>
+      <div className="border-t border-white/10 px-24 py-14 text-[21px] text-white/55" style={{ height: 140 }}>
+        <p className={`${serif} text-[40px] text-white`}>Aura Dental Studio</p>
+        <p className="mt-2">Odontología Integral · El Poblado, Medellín</p>
       </div>
     </div>
   );

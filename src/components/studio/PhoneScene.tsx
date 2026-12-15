@@ -10,7 +10,9 @@ import { DoubleCheck, GmailIcon, LockIcon } from "@/components/studio/icons";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const STEP_SPAN = 2; // timeline units per step; total = 5 * 2 = 10
+const STEP_SPAN = 2; // timeline units per step; steps run 5 * 2 = 10
+const HOLD = 0.7; // dwell on the final lock-screen notification before leaving
+const EXIT = 1.3; // glide out: the stage eases into the page's own scroll
 
 /**
  * Scene 2 (the protagonist). One pinned stage, one timeline scrubbed by the
@@ -29,7 +31,11 @@ export function PhoneScene() {
       const q = gsap.utils.selector(el);
       const one = (s: string) => q(s)[0] as HTMLElement;
       const total = PHONE_STEPS.length * STEP_SPAN;
+      const full = total + HOLD + EXIT; // whole pinned timeline, tail included
       const isMobile = window.matchMedia("(max-width: 1023px)").matches;
+      // Scroll distance per timeline unit stays what it was, so the five steps keep
+      // their pacing; the tail is extra distance on top of them.
+      const perUnit = isMobile ? 0.44 : 0.52;
 
       // ---- Initial state (CSS default is the final state) -----------------
       const screens = { web: one("[data-screen='web']"), chat: one("[data-screen='chat']"), cal: one("[data-screen='cal']"), notif: one("[data-screen='notif']") };
@@ -58,7 +64,7 @@ export function PhoneScene() {
         scrollTrigger: {
           trigger: el,
           start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * (isMobile ? 4.4 : 5.2))}`,
+          end: () => `+=${Math.round(window.innerHeight * perUnit * full)}`,
           pin: true,
           scrub: 0.7,
           anticipatePin: 1,
@@ -122,6 +128,11 @@ export function PhoneScene() {
         .to(q("[data-reply]"), { backgroundColor: "#00a884", color: "#06231d", duration: 0.2 }, 9.35)
         .fromTo(q("[data-confirmed]"), { autoAlpha: 0, y: 16, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.6)" }, 9.5);
 
+      // ---- Exit · hold on the reminder, then glide into the next scene -------
+      // With power2.in over EXIT units, travelling half of the exit's scroll
+      // distance ends at the page's own scroll speed, so the unpin has no jolt.
+      tl.to(q("[data-stage]"), { y: () => (-window.innerHeight * perUnit * EXIT) / 2, opacity: 0.1, ease: "power2.in", duration: EXIT }, total + HOLD);
+
       // ---- Chapter list (desktop) + caption (mobile) ----------------------
       PHONE_STEPS.forEach((_, i) => {
         if (i > 0) {
@@ -159,7 +170,7 @@ export function PhoneScene() {
         style={{ background: "radial-gradient(closest-side, rgba(201,166,107,0.22), transparent 72%)" }}
       />
 
-      <div className="mx-auto grid h-full w-full max-w-[1300px] grid-rows-[auto_1fr_auto] gap-4 pb-6 pt-24 sm:pt-28 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-10 lg:py-0">
+      <div data-stage className="mx-auto grid h-full w-full max-w-[1300px] grid-rows-[auto_1fr_auto] gap-4 pb-6 pt-24 sm:pt-28 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-10 lg:py-0">
         {/* Left: chapters */}
         <div className="lg:col-span-5">
           <h2 className="text-[clamp(1.7rem,3.8vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.03em]">

@@ -3,8 +3,8 @@
 import { motion, useMotionValue, useSpring, type SpringOptions } from "framer-motion";
 import { useEffect, useState } from "react";
 
-// Any element with data-cursor="Label" expands the dot into a pill carrying
-// that label while the pointer is over it (demo tabs/panels, primary CTAs).
+// Over any element with data-cursor="Label", a pill with that label follows the
+// pointer. There is no idle dot: it stayed parked mid-screen while scrolling.
 const SPRING: SpringOptions = { stiffness: 300, damping: 30, mass: 0.6 };
 
 export function CustomCursor() {
@@ -39,40 +39,29 @@ export function CustomCursor() {
       setLabel(target?.dataset.cursor ?? null);
     }
 
-    document.body.style.cursor = "none";
+    // Scrolling moves the page under a still pointer, so the label would be stale.
+    const hide = () => setLabel(null);
+
     window.addEventListener("mousemove", handleMove);
+    window.addEventListener("scroll", hide, { passive: true });
     return () => {
-      document.body.style.cursor = "";
       window.removeEventListener("mousemove", handleMove);
+      window.removeEventListener("scroll", hide);
     };
   }, [enabled, x, y]);
 
-  if (!enabled) return null;
+  if (!enabled || !label) return null;
 
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[100] flex items-center justify-center rounded-full bg-white shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5)]"
-      style={{ x: springX, y: springY, translateX: "-50%", translateY: "-50%" }}
-      animate={{
-        width: label ? "auto" : 8,
-        height: label ? 40 : 8,
-        paddingLeft: label ? 18 : 0,
-        paddingRight: label ? 18 : 0,
-        opacity: label ? 1 : 0.7,
-      }}
-      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className="pointer-events-none fixed left-0 top-0 z-[100] flex h-10 items-center justify-center whitespace-nowrap rounded-full bg-white px-[18px] text-xs font-medium text-[#0a0a12] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.5)]"
+      style={{ x: springX, y: springY, translateX: "-50%", translateY: "-135%" }}
+      initial={{ opacity: 0, scale: 0.9 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
     >
-      {label && (
-        <motion.span
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.08 }}
-          className="whitespace-nowrap text-xs font-medium text-[#0a0a12]"
-        >
-          {label}
-        </motion.span>
-      )}
+      {label}
     </motion.div>
   );
 }
