@@ -170,22 +170,23 @@ export function PhoneScene() {
         style={{ background: "radial-gradient(closest-side, rgba(201,166,107,0.22), transparent 72%)" }}
       />
 
-      <div data-stage className="mx-auto grid h-full w-full max-w-[1300px] grid-rows-[auto_1fr_auto] gap-4 pb-6 pt-24 sm:pt-28 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-10 lg:py-0">
+      <div data-stage className="mx-auto grid h-full w-full max-w-[1300px] grid-rows-[auto_1fr_auto] gap-4 pb-6 pt-24 sm:pt-28 lg:grid-cols-12 lg:grid-rows-1 lg:items-center lg:gap-10 lg:pb-0 lg:pt-20">
         {/* Left: chapters */}
         <div className="lg:col-span-5">
           <h2 className="text-[clamp(1.7rem,3.8vw,3.4rem)] font-medium leading-[1.02] tracking-[-0.03em]">
             Del primer clic a la{" "}
             <span className="accent-serif text-[1.1em] leading-[0.9]">cita confirmada.</span>
           </h2>
+          <p className="mt-3 text-xs text-[#f3eee4]/60">Ejemplo con una clínica ficticia: Aura Dental Studio.</p>
 
-          <div className="relative mt-10 hidden lg:block">
+          <div className="relative mt-7 hidden lg:block">
             <div aria-hidden="true" className="absolute bottom-1 left-0 top-1 w-px bg-[#f3eee4]/12" />
             <div
               aria-hidden="true"
               data-rail
               className="absolute bottom-1 left-0 top-1 w-px origin-top scale-y-0 bg-[#c9a66b]"
             />
-            <ol className="flex flex-col gap-7 pl-7">
+            <ol className="flex flex-col gap-5 pl-7">
               {PHONE_STEPS.map((s, i) => (
                 <li key={s.title} data-step-item>
                   <p className="text-lg font-medium tracking-tight text-[#f3eee4]">

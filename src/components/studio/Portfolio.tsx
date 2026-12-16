@@ -133,6 +133,9 @@ export function Portfolio() {
           <p className="max-w-md text-base leading-relaxed text-[#f3eee4]/65 lg:justify-self-end">
             Una clínica de odontología integral en El Poblado, Medellín. Web editorial, agente en WhatsApp y agenda
             conectada: el mismo sistema que armamos para tu consultorio.
+            <span className="mt-3 block text-sm text-[#e4cfa6]">
+              Demo ficticia: Aura Dental Studio, la Dra. Valeria Mendoza y sus datos no existen.
+            </span>
           </p>
         </div>
 
@@ -176,11 +179,14 @@ export function Portfolio() {
                 target="_blank"
                 rel="noopener noreferrer"
                 data-cursor="Explorar web"
-                className="group absolute inset-0 flex items-end justify-start p-3 sm:p-5"
+                className="group absolute inset-0 flex flex-wrap content-end items-center justify-start gap-2 p-3 sm:p-5"
               >
                 <span className="flex items-center gap-2 rounded-full bg-[#c9a66b] px-4 py-2.5 text-xs font-semibold text-[#14110c] shadow-xl transition-colors group-hover:bg-[#e4cfa6]">
                   Explorar web
                   <ArrowUpRight className="h-3.5 w-3.5" />
+                </span>
+                <span className="rounded-full bg-[#14110c]/85 px-3 py-2 text-xs font-medium text-[#f3eee4]">
+                  Demo ficticia
                 </span>
               </a>
 
