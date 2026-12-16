@@ -26,9 +26,11 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Argo-tex — Web de lujo + agente de WhatsApp que agenda solo",
+  applicationName: "Cauce Estudio",
+  title: "Cauce Estudio — Web de lujo + agente de WhatsApp que agenda solo",
   description:
     "Web editorial, agente de IA en WhatsApp, Google Calendar sincronizado y recordatorios por Gmail y WhatsApp. El sistema completo para clínicas que no quieren perder una cita más.",
+  openGraph: { siteName: "Cauce Estudio", locale: "es_CO", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

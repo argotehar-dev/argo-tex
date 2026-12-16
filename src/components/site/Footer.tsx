@@ -1,9 +1,6 @@
 import Link from "next/link";
 import { WHATSAPP_LINK } from "./whatsapp";
 
-// Placeholder handle — swap for the agency's real Instagram profile.
-const INSTAGRAM_LINK = "https://instagram.com/argotex";
-
 const NAV_LINKS = [
   { label: "Inicio", href: "#top" },
   { label: "Cómo funciona", href: "#como-funciona" },
@@ -23,7 +20,7 @@ export function Footer() {
         <div>
           <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight text-white">
             <span className="h-2 w-2 rounded-full bg-[#c9a66b] shadow-[0_0_12px_2px_rgba(201,166,107,0.7)]" />
-            Argo-tex
+            Cauce Estudio
           </a>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/50">
             Automatización web y agentes de WhatsApp para negocios que no
@@ -75,13 +72,8 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a href={INSTAGRAM_LINK} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                Instagram @argotex
-              </a>
-            </li>
-            <li>
-              <a href="mailto:hola@argo-tex.com" className="hover:text-white">
-                hola@argo-tex.com
+              <a href="mailto:cauceestudio.co@gmail.com" className="hover:text-white">
+                cauceestudio.co@gmail.com
               </a>
             </li>
           </ul>
@@ -90,7 +82,7 @@ export function Footer() {
 
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-8 text-xs text-white/35">
-        <span>© Argo-tex &middot; Automatización web + WhatsApp IA.</span>
+        <span>© Cauce Estudio &middot; Automatización web + WhatsApp IA.</span>
         <Link href="/privacidad" className="underline underline-offset-2 hover:text-white">
           Política de privacidad
         </Link>

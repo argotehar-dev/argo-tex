@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad — Argo-tex",
+  title: "Política de Privacidad — Cauce Estudio",
   description:
-    "Política de Privacidad y Tratamiento de Datos Personales de Argo-tex, conforme a la Ley 1581 de 2012 de Colombia.",
+    "Política de Privacidad y Tratamiento de Datos Personales de Cauce Estudio, conforme a la Ley 1581 de 2012 de Colombia.",
 };
 
 export default function PrivacidadPage() {
@@ -16,8 +16,8 @@ export default function PrivacidadPage() {
             href="/"
             className="flex items-center gap-2 font-semibold text-xl text-white"
           >
-            <span className="h-2 w-2 rounded-full bg-[#3d3dff] shadow-[0_0_12px_2px_rgba(61,61,255,0.6)]" />
-            Argo-tex
+            <span className="h-2 w-2 rounded-full bg-[#c9a66b] shadow-[0_0_12px_2px_rgba(201,166,107,0.7)]" />
+            Cauce Estudio
           </Link>
           <Link href="/" className="text-sm font-medium text-white/55 hover:text-white">
             &larr; Volver al inicio
@@ -36,7 +36,7 @@ export default function PrivacidadPage() {
             de datos personales
           </h1>
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-white/55">
-            Esta política describe cómo Argo-tex recolecta, usa y protege los datos
+            Esta política describe cómo Cauce Estudio recolecta, usa y protege los datos
             personales de quienes nos contactan a través de este sitio web, en
             cumplimiento de la Ley 1581 de 2012, su Decreto reglamentario 1377 de
             2013 y demás normas colombianas que regulan la protección de datos
@@ -46,12 +46,12 @@ export default function PrivacidadPage() {
           <div className="mt-14 flex flex-col gap-12 border-t border-white/10 pt-12">
             <Section n="01" title="Responsable del tratamiento">
               <p>
-                Argo-tex es el responsable del tratamiento de los datos personales
+                Cauce Estudio es el responsable del tratamiento de los datos personales
                 recolectados a través de este sitio web. Para cualquier consulta,
                 solicitud o ejercicio de derechos relacionados con tus datos, puedes
                 escribirnos por WhatsApp desde el botón de contacto de esta página
                 o al correo{" "}
-                <span className="text-[#3d3dff]">argotehar@gmail.com</span>.
+                <span className="text-[#3d3dff]">cauceestudio.co@gmail.com</span>.
               </p>
             </Section>
 
@@ -101,7 +101,7 @@ export default function PrivacidadPage() {
             <Section n="04" title="Autorización">
               <p>
                 Al diligenciar y enviar el formulario de contacto de este sitio,
-                aceptas de forma libre, previa, expresa e informada que Argo-tex
+                aceptas de forma libre, previa, expresa e informada que Cauce Estudio
                 trate tus datos personales conforme a esta política y a la
                 finalidad descrita en la sección anterior.
               </p>
@@ -138,7 +138,7 @@ export default function PrivacidadPage() {
 
             <Section n="07" title="Seguridad de la información">
               <p>
-                Argo-tex adopta medidas técnicas y organizativas razonables para
+                Cauce Estudio adopta medidas técnicas y organizativas razonables para
                 proteger tus datos personales contra pérdida, uso indebido, acceso
                 no autorizado o alteración.
               </p>
@@ -147,7 +147,7 @@ export default function PrivacidadPage() {
             <Section n="08" title="Vigencia">
               <p>
                 Esta política rige a partir de su publicación y permanecerá
-                vigente mientras Argo-tex trate datos personales conforme a las
+                vigente mientras Cauce Estudio trate datos personales conforme a las
                 finalidades aquí descritas. Cualquier cambio sustancial será
                 publicado en esta misma página.
               </p>

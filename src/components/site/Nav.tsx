@@ -81,7 +81,7 @@ export function Nav() {
             className="flex items-center gap-2 pl-2 font-semibold tracking-tight text-white"
           >
             <span className="h-2 w-2 rounded-full bg-[#c9a66b] shadow-[0_0_12px_2px_rgba(201,166,107,0.7)]" />
-            Argo-tex
+            Cauce Estudio
           </a>
           <nav className="hidden items-center gap-1 lg:flex">
             {LINKS.map((link) => {
