@@ -37,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
+      suppressHydrationWarning
       data-type="service"
       className={`${sans.variable} ${serif.variable} ${mono.variable} h-full antialiased`}
     >
